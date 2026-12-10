@@ -10,30 +10,16 @@
      --accent-primary: #3b82f6;
      --accent-primary-hover: #60a5fa;
      --accent-primary-glow: rgba(59, 130, 246, 0.25);
-     --accent-primary-soft: rgba(59, 130, 246, 0.12);
-     --accent-gold: #f59e0b;
-     --accent-gold-soft: rgba(245, 158, 11, 0.15);
-
-     /* Typography Tokens */
-     --font-display: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
-     --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
      /* Glassmorphism Tint (Corporate Obsidian / Slate-Blue) */
      --glass-bg: rgba(10, 15, 30, 0.65);
      --glass-border: rgba(148, 163, 184, 0.14);
-     --glass-border-focus: rgba(59, 130, 246, 0.35);
-     --glass-highlight: rgba(59, 130, 246, 0.05);
-
-     /* Accents */
-     --accent-glow: rgba(255, 255, 255, 0.15);
 
      /* Dock Dimensions */
      --dock-size: 50px;
      /* Base icon size */
 
-     /* Business Strategy / MBA Theme Accents & Design Tokens */
-     --accent-business: #f59e0b;
-     --accent-business-soft: rgba(245, 158, 11, 0.14);
+     /* Design Tokens */
      --radius-sm: 8px;
      --radius-md: 12px;
      --radius-lg: 18px;
@@ -44,7 +30,6 @@
      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
      --duration-fast: 140ms;
      --duration-normal: 260ms;
-     --duration-slow: 380ms;
  }
 
  * {
