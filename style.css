@@ -2656,6 +2656,30 @@ button:active, a.visit-link-btn:active {
     color: var(--text-secondary);
 }
 
+/* --- Touch targets: 44px minimum on touch screens and narrow viewports --- */
+@media (pointer: coarse), (any-pointer: coarse), (max-width: 768px) {
+    .visit-link-btn,
+    a.skill-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px !important;
+    }
+
+    .social-icon,
+    .floating-search-btn {
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+}
+
+/* Laptop widths: keep the name on one line in the half-width hero panel */
+@media (min-width: 1025px) and (max-width: 1399px) {
+    .hero-text h1 {
+        font-size: 3.25rem !important;
+    }
+}
+
 /* --- Recruiter Print & PDF Stylesheet (Phase 3) --- */
 /* Ctrl+P or Save as PDF: plain dark text on white, no site chrome, cards kept whole. */
 @media print {

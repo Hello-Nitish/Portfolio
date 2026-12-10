@@ -982,3 +982,21 @@
         display: block !important;
     }
 }
+
+/* Planets are tiny on the scaled-down mobile timeline: widen the tap area without changing the look */
+@media screen and (pointer: coarse), screen and (max-width: 768px) {
+    .planet-node::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 124px;
+        height: 118px;
+        transform: translate(-50%, -50%);
+    }
+
+    .planet-node .planet-info {
+        pointer-events: auto;
+    }
+}
+
