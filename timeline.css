@@ -27,7 +27,8 @@
     pointer-events: none;
 }
 
-.timeline-path svg {
+/* Direct children only: the ship's own <svg> sits deeper inside .timeline-path and keeps its 64px size */
+.timeline-path > svg {
     width: 100%;
     height: 100%;
     /* Ensure SVG fills the entire path container */
@@ -688,7 +689,7 @@
         /* Must match .timeline-container height */
     }
 
-    .timeline-path svg {
+    .timeline-path > svg {
         overflow: visible;
         height: 2100px !important;
         /* Explicit height to prevent collapse */
