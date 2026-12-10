@@ -2,3 +2,8 @@
 self-intro-video/
 __pycache__/
 *.pyc
+
+# Internal notes, test tooling and local agent config: not published
+docs/
+tests/
+.claude/
