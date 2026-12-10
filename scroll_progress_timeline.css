@@ -1,0 +1,247 @@
+﻿/* Left-Aligned Scroll Progress Timeline
+   =====================================================
+   A vertical progress line on the far left of content sections
+   that fills as the user scrolls, with node markers for each card.
+
+   Theme Colors (inherited from site):
+   - Primary: #3b82f6 (Royal Blue)
+   - Secondary: #818cf8 (Indigo)
+   - Track: rgba(255, 255, 255, 0.1)
+*/
+
+/* --- Wrapper Container --- */
+.scroll-timeline-wrapper {
+    position: relative;
+    padding-left: 60px;
+    /* Space for the timeline on the left */
+}
+
+/* --- Progress Line Container (Track) --- */
+.scroll-progress-line {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    z-index: 5;
+}
+
+/* --- Background Track (Muted) --- */
+.scroll-progress-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+/* --- Active Fill (Animated on Scroll) --- */
+.scroll-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    /* CRITICAL: Starts at 0, grows via JS only */
+    background: linear-gradient(to bottom, #3b82f6, #60a5fa);
+    border-radius: 4px;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+    transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Timeline Nodes (Icon Bubbles) --- */
+/* Fix 2: Icon centered on vertical track using transform */
+.scroll-timeline-node {
+    position: absolute;
+    left: 22px;
+    /* Center of 4px track at left: 20px = 20 + 2 = 22px */
+    width: 28px;
+    height: 28px;
+    background: #0a0f1e;
+    border: 2px solid #64748b;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    /* Center both horizontally and vertically on the point */
+    z-index: 10;
+    /* Sits on top of the line, hiding it behind */
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scroll-timeline-node i {
+    font-size: 11px;
+    color: #94a3b8;
+    transition: color 240ms ease;
+}
+
+.scroll-timeline-node.active {
+    background: #1e3a8a;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25), 0 0 16px rgba(59, 130, 246, 0.5);
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.scroll-timeline-node.active i {
+    color: #ffffff;
+}
+
+.scroll-timeline-node.active::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(59, 130, 246, 0.6);
+    animation: scrollNodePulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.scroll-timeline-node.active::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    animation: scrollNodePulse 2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s infinite;
+}
+
+@keyframes scrollNodePulse {
+    0% {
+        transform: scale(0.6);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-timeline-node.active::before,
+    .scroll-timeline-node.active::after {
+        animation: none;
+    }
+}
+
+/* --- Horizontal Connector Lines (Bridge) --- */
+/* Fix 1: Bridge snaps to icon center, no gap */
+.timeline-connector {
+    position: absolute;
+    /* Left edge touches icon border: center(22px) + radius(14px) = 36px */
+    left: 36px;
+    height: 2px;
+    width: 20px;
+    background: rgba(148, 163, 184, 0.15);
+    z-index: 4;
+    /* Below icon */
+    transform: translateY(-50%);
+    /* Center vertically on the same top position as icon */
+    transition: background 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-connector.active {
+    background: linear-gradient(to right, #3b82f6, rgba(245, 158, 11, 0.4));
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+}
+
+/* --- Card Container (with node positioning) --- */
+.scroll-timeline-wrapper .glass-card {
+    position: relative;
+}
+
+/* --- Tablet Responsive --- */
+@media (max-width: 768px) {
+    .scroll-timeline-wrapper {
+        padding-left: 50px;
+    }
+
+    .scroll-progress-line {
+        left: 15px;
+        width: 3px;
+    }
+
+    .scroll-timeline-node {
+        left: 16.5px;
+        /* 15 + 1.5 = center of 3px track */
+        width: 24px;
+        height: 24px;
+    }
+
+    .scroll-timeline-node i {
+        font-size: 10px;
+    }
+
+    .scroll-timeline-node.active {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .timeline-connector {
+        left: 28.5px;
+        /* 16.5 + 12 (radius) */
+        width: 12px;
+    }
+}
+
+/* --- Mobile Responsive (HIDE bridge lines) --- */
+@media (max-width: 480px) {
+    .scroll-timeline-wrapper {
+        padding-left: 56px;
+    }
+
+    .scroll-progress-line {
+        left: 20px;
+        width: 3px;
+    }
+
+    .scroll-timeline-node {
+        left: 21.5px;
+        /* 20 + 1.5 = center of 3px track */
+        width: 24px;
+        height: 24px;
+    }
+
+    .scroll-timeline-node i {
+        font-size: 9px;
+    }
+
+    .scroll-timeline-node.active {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .scroll-timeline-node.active::before {
+        inset: -4px;
+    }
+
+    .scroll-timeline-node.active::after {
+        inset: -8px;
+    }
+
+    /* Fix 4: Completely hide bridge on mobile */
+    .timeline-connector {
+        display: none !important;
+    }
+}
+
+/* --- Very Small Screens --- */
+@media (max-width: 360px) {
+    .scroll-timeline-wrapper {
+        padding-left: 48px;
+    }
+
+    .scroll-progress-line {
+        left: 16px;
+        width: 3px;
+    }
+
+    .scroll-timeline-node {
+        left: 17.5px;
+        width: 22px;
+        height: 22px;
+    }
+
+    .scroll-timeline-node i {
+        font-size: 8px;
+    }
+}

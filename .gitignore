@@ -1,0 +1,4 @@
+# Separate video project (about 150 MB), not part of the website
+self-intro-video/
+__pycache__/
+*.pyc

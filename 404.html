@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- GitHub Pages serves this file at any missing URL, including nested ones like /a/b/c.
+         base href keeps every relative link, script and the dock's generated links pointing at the site root. -->
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#02040a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Page Not Found | Nitish Kumar P</title>
+    <meta name="description" content="This page could not be found. Go to the portfolio of Nitish Kumar P.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="author" content="Nitish Kumar P">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- Interactive Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Brand Logo -->
+    <a href="index.html" class="brand-logo">NK.</a>
+
+    <!-- Floating Dock Navigation (also adds the search button) -->
+    <div id="navigation-container"></div>
+
+    <main id="main">
+        <section class="container notfound reveal">
+            <p class="notfound-code" aria-hidden="true">404</p>
+            <h1 class="section-title notfound-title">Page not found</h1>
+            <p class="notfound-text">The page you are looking for does not exist or has moved. Try one of these
+                instead, or use the search button.</p>
+
+            <nav class="notfound-links" aria-label="Suggested pages">
+                <a href="index.html" class="glass-card notfound-link">
+                    <h2>Executive Summary</h2>
+                    <p>Profile, core skills and projects</p>
+                </a>
+                <a href="experience.html" class="glass-card notfound-link">
+                    <h2>Experience</h2>
+                    <p>Roles and internships</p>
+                </a>
+                <a href="lets_connect.html" class="glass-card notfound-link">
+                    <h2>Contact</h2>
+                    <p>Email, LinkedIn and resume</p>
+                </a>
+            </nav>
+        </section>
+    </main>
+
+    <script src="components.js" defer></script>
+    <script src="particles.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
