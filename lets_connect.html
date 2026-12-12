@@ -40,6 +40,7 @@
 </head>
 
 <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
     <!-- Scroll Progress Bar -->
     <div id="scroll-progress"></div>
 
@@ -51,6 +52,8 @@
 
     <!-- Floating Dock Navigation -->
     <div id="navigation-container"></div>
+
+    <main id="main">
 
     <!-- ==================== PART A: Contact Information (Top) ==================== -->
     <section id="contact" class="container">
@@ -203,7 +206,7 @@
         <div class="glass-card" style="padding: 1rem;">
             <div class="video-wrapper"
                 style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000;">
-                <video class="intro-video" controls playsinline preload="metadata"
+                <video class="intro-video" controls playsinline preload="none"
                     poster="assets/video/self-intro-poster.webp" width="1920" height="1080"
                     aria-label="Animated video introduction of Nitish Kumar P, with captions"
                     style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
@@ -213,6 +216,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <script src="utils.js" defer></script>
     <script src="components.js" defer></script>

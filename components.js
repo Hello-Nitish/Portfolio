@@ -285,7 +285,7 @@ class NavigationComponent {
         if (document.getElementById('search-modal')) return;
 
         const modalHTML = `
-            <div id="search-modal" class="search-modal-overlay" role="dialog" aria-modal="true">
+            <div id="search-modal" class="search-modal-overlay" role="dialog" aria-modal="true" aria-label="Search portfolio">
                 <div class="search-modal-content glass-panel">
                     <div class="search-header">
                         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -331,12 +331,39 @@ class NavigationComponent {
         // Keyboard navigation
         input.addEventListener('keydown', (e) => this.handleKeyNavigation(e));
 
+        // Escape and Tab must work wherever focus is inside the open dialog
+        const dialog = document.getElementById('search-modal');
+        document.addEventListener('keydown', (e) => {
+            if (!dialog.classList.contains('active')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                this.toggleSearchModal();
+            } else if (e.key === 'Tab') {
+                const items = [...dialog.querySelectorAll('input, button, a[href]')];
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (!dialog.contains(document.activeElement) || (e.shiftKey && document.activeElement === first)) {
+                    e.preventDefault();
+                    (e.shiftKey ? last : first).focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
         this.resetResults();
     }
 
     toggleSearchModal() {
         const modal = document.getElementById('search-modal');
         if (!modal) return;
+
+        if (!modal.classList.contains('active')) {
+            // Close an open milestone popup first so search never opens behind it
+            document.querySelector('#timeline-modal.active .modal-close')?.click();
+            this.returnFocus = document.activeElement;
+        }
 
         modal.classList.toggle('active');
         if (modal.classList.contains('active')) {
@@ -349,6 +376,7 @@ class NavigationComponent {
             document.body.style.overflow = '';
             document.getElementById('search-input').value = '';
             this.resetResults();
+            if (this.returnFocus && this.returnFocus.focus) this.returnFocus.focus();
         }
     }
 
@@ -382,7 +410,7 @@ class NavigationComponent {
             ${recentHTML}
             <div class="search-hint">
                 <span class="hint-icon">💡</span>
-                <span>Try: "product strategy", "voice bots", "case study", "Python"</span>
+                <span>Try: "voice bots", "Python", "volunteering"</span>
             </div>
         `;
         this.selectedIndex = -1;
@@ -437,7 +465,6 @@ class NavigationComponent {
                 item.href = match.url;
                 item.className = `search-result-item ${index === this.selectedIndex ? 'selected' : ''}`;
                 item.setAttribute('data-index', index);
-                item.setAttribute('role', 'option');
                 item.id = 'sr-' + index;
                 if (categoryExtraStyle) {
                     item.style.cssText = categoryExtraStyle;
@@ -493,8 +520,6 @@ class NavigationComponent {
         } else if (e.key === 'Enter' && this.selectedIndex >= 0) {
             e.preventDefault();
             results[this.selectedIndex].click();
-        } else if (e.key === 'Escape') {
-            this.toggleSearchModal();
         }
     }
 
@@ -548,6 +573,8 @@ function showSearchToast(message) {
 
 // Global function to handle search result clicks with smooth scroll
 function handleSearchResultClick(event, url, title, category) {
+    // Let Ctrl/Cmd/Shift-click open the result in a new tab or window
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
 
     // Save query to recent searches
@@ -577,7 +604,7 @@ function handleSearchResultClick(event, url, title, category) {
         if (element) {
             showSearchToast(toastMessage);
             setTimeout(() => {
-                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                element.scrollIntoView({ behavior: 'smooth', block: element.offsetHeight > window.innerHeight * 0.7 ? 'start' : 'center' });
                 element.style.transition = 'box-shadow 0.3s ease';
                 element.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.4)';
                 setTimeout(() => {
@@ -616,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Global keyboard shortcut for search (Ctrl/Cmd + K)
     document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
             // Reuse the component's toggle so focus, scroll lock and the input/results reset stay consistent
             if (window.navInstance) window.navInstance.toggleSearchModal();
@@ -629,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             const element = document.getElementById(hash);
             if (element) {
-                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                element.scrollIntoView({ behavior: 'smooth', block: element.offsetHeight > window.innerHeight * 0.7 ? 'start' : 'center' });
                 element.style.transition = 'box-shadow 0.3s ease';
                 element.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.4)';
                 setTimeout(() => {
