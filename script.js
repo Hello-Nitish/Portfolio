@@ -127,6 +127,7 @@ function startTypewriter(element) {
 
 document.querySelectorAll('.typewriter').forEach(el => {
     el.setAttribute('data-text', el.textContent);
+    if (/^H[1-6]$/.test(el.tagName)) el.setAttribute('aria-label', el.textContent.trim());
     el.textContent = '';
     el.style.opacity = '0';
 });
@@ -240,10 +241,16 @@ function initTimelineModal() {
     function openModal(title, link, triggerNode) {
         lastFocusedElement = triggerNode || document.activeElement;
 
-        const data = milestoneData[title] || {
+        let data = milestoneData[title] || {
             step: 'Milestone', subtitle: '', date: '',
             description: 'Click "Learn more" to explore this milestone in detail.', link: link
         };
+
+        // Three planets are all titled "Intern": take step, organisation and date from the clicked one
+        if (title === 'Intern' && triggerNode) {
+            const text = (selector) => triggerNode.querySelector(selector)?.textContent || '';
+            data = { ...data, step: text('.stage-label'), subtitle: text('.planet-info p'), date: text('.date-tag') };
+        }
 
         if (els.step) els.step.textContent = data.step;
         if (els.title) els.title.textContent = title;
@@ -327,6 +334,7 @@ function initTimelineModal() {
 
     document.querySelectorAll('.planet-node').forEach(node => {
         node.addEventListener('click', (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
             e.preventDefault();
             e.stopPropagation();
             const title = node.querySelector('h3')?.textContent || 'Milestone';
@@ -513,6 +521,8 @@ function initLeftScrollTimeline() {
             // The glow should never exceed the last icon position
             const maxProgress = lastCardCenter;
             progress = Math.min(Math.max(progress, 0), maxProgress);
+            const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            if (atBottom) progress = maxProgress;
 
             // Position nodes, update connectors, and determine active milestone height
             let activeTargetHeight = 0;

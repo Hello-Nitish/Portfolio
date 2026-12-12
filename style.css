@@ -490,7 +490,7 @@ button:active, a.visit-link-btn:active {
  }
 
  .hero-text h1 {
-     font-size: clamp(2.5rem, 5vw, 4.5rem);
+     font-size: clamp(2.5rem, 5vw, 4rem);
      font-weight: 800;
      line-height: 0.95;
      letter-spacing: -0.04em;
@@ -781,7 +781,7 @@ button:active, a.visit-link-btn:active {
  }
 
  /* DESKTOP VIEW ONLY: Horizontal Layout (Landscape Mode) - FORCED */
- @media (min-width: 1024px) {
+ @media (min-width: 1025px) {
      .skills-grid {
          display: flex !important;
          flex-direction: row !important;
@@ -1547,7 +1547,7 @@ button:active, a.visit-link-btn:active {
 
  .company-logo-placeholder.red {
      background: rgba(244, 63, 94, 0.2);
-     color: #f43f5e;
+     color: #f6506a;
      border: 1px solid rgba(244, 63, 94, 0.3);
  }
 
@@ -2797,5 +2797,24 @@ button:active, a.visit-link-btn:active {
 
     img {
         max-width: 100% !important;
+    }
+}
+
+/* Keep focused and jumped-to elements clear of the fixed dock */
+html {
+    scroll-padding-bottom: 7rem;
+}
+
+/* Keep the fixed logo off the hero greeting on tablets and landscape phones */
+@media screen and (min-width: 769px) {
+    .hero {
+        padding-top: 5rem !important;
+    }
+}
+
+/* Very small phones: size dock items to their labels so "Experience" is not cut off */
+@media (max-width: 400px) {
+    .floating-dock .dock-item {
+        flex: 1 1 auto !important;
     }
 }
