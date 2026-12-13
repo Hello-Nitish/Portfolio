@@ -79,14 +79,14 @@ const searchIndex = [
 
     // --- Experience Details ---
     { title: 'Business Management Trainee @ Incorp Advisory', url: 'experience.html', category: 'Experience', icon: '💼', snippet: 'Tech Transformation, AI automation, KYC/eSign, OCR APIs & Copilot evaluation at Incorp Advisory', keywords: 'incorp advisory business management trainee tech transformation ai automation kyc copilot ocr' },
-    { title: 'Data Scientist @ L&T Realty', url: 'experience.html', category: 'Experience', icon: '💼', snippet: 'Voice bots and process automation using ML and data analytics at L&T Realty, Chennai', keywords: 'l&t realty data scientist voice bots process automation machine learning chennai current' },
+    { title: 'Data Scientist @ L&T Realty', url: 'experience.html', category: 'Experience', icon: '💼', snippet: 'Voice bots and process automation using ML and data analytics at L&T Realty, Chennai', keywords: 'l&t realty data scientist voice bots process automation machine learning chennai' },
     { title: 'Intern @ Zigma Technologies', url: 'experience.html', category: 'Experience', icon: '💼', snippet: 'Apache Superset, IPFS, and system administration on Ubuntu servers', keywords: 'zigma technologies intern apache superset ipfs system administration ubuntu decentralized' },
     { title: 'Intern @ FSS', url: 'experience.html', category: 'Experience', icon: '💼', snippet: 'Banking data anomaly detection and customer segmentation at Financial Software Systems', keywords: 'fss financial software systems intern banking data anomaly detection customer segmentation' },
     { title: 'Intern @ NSIC', url: 'experience.html', category: 'Experience', icon: '💼', snippet: 'Image processing and object detection using OpenCV at NSIC', keywords: 'nsic intern image processing opencv object detection computer vision' },
 
     // --- Education Details ---
     { title: 'PGDM at Great Lakes', url: 'education.html', category: 'Education', icon: '🎓', snippet: 'Post Graduate Diploma in Management (2025-27) at Great Lakes Institute, Chennai', keywords: 'great lakes institute management pgdm mba business administration chennai glim' },
-    { title: 'B.Tech in AI & Data Science', url: 'education.html', category: 'Education', icon: '🎓', snippet: 'Bachelor of Technology (2020-24) at Easwari Engineering College with 8.68 CGPA', keywords: 'easwari engineering college b.tech artificial intelligence data science srm group btech' },
+    { title: 'B.Tech in AI & Data Science', url: 'education.html', category: 'Education', icon: '🎓', snippet: 'Bachelor of Technology (2020-24) at Easwari Engineering College with 8.22 CGPA', keywords: 'easwari engineering college b.tech artificial intelligence data science srm group btech' },
     { title: '12th Grade - Velammal', url: 'education.html', category: 'Education', icon: '🎓', snippet: 'Higher Secondary education at Velammal Matriculation School (2020)', keywords: 'velammal matriculation school 12th grade higher secondary' },
     { title: '10th Grade - Infant Jesus', url: 'education.html', category: 'Education', icon: '🎓', snippet: 'Secondary education at Infant Jesus Matriculation School (2018)', keywords: 'infant jesus matriculation school 10th grade secondary' },
 
@@ -105,7 +105,7 @@ const searchIndex = [
 
     // --- Awards (with anchor IDs) ---
     { title: 'Naan Mudhalvan Top 100', url: 'achievements.html#award-naan-mudhalvan', category: 'Achievement', icon: '🏆', snippet: 'Selected among top 100 teams in state-level Naan Mudhalvan competition', keywords: 'naan mudhalvan top 100 teams government tamil nadu competition award winner' },
-    { title: 'IC ACM-23 Publication', url: 'achievements.html#award-ic-acm', category: 'Achievement', icon: '🏆', snippet: 'Research paper published at International Conference ACM-23, funded by DST SERB', keywords: 'ic acm international conference paper publication dst serb research' },
+    { title: 'IC ACM-23 Paper Presentation', url: 'achievements.html#award-ic-acm', category: 'Achievement', icon: '🏆', snippet: 'Research paper presented at International Conference ACM-23, funded by DST SERB', keywords: 'ic acm international conference paper publication dst serb research' },
     { title: 'Paper Presentation Winner', url: 'achievements.html#award-paper-presentation', category: 'Achievement', icon: '🏆', snippet: 'First place in Paper Presentation at Symposium Resurgam 2023', keywords: 'paper presentation winner resurgam symposium first place' },
     { title: 'Ideathon Winner', url: 'achievements.html#award-ideathon', category: 'Achievement', icon: '🏆', snippet: 'Winner of Ideathon event at Symposium Resurgam 2023', keywords: 'ideathon winner resurgam symposium innovation ideas' },
 

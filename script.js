@@ -194,7 +194,7 @@ function initTimelineModal() {
         },
         'B.Tech - AI': {
             step: 'Step 5', subtitle: 'Easwari Engineering College', date: '2020-24',
-            description: 'B.Tech in AI & Data Science (8.68 CGPA). Developed expertise in ML and data analytics.', link: 'education.html'
+            description: 'B.Tech in AI & Data Science (8.22 CGPA). Developed expertise in ML and data analytics.', link: 'education.html'
         },
         'President': {
             step: 'Step 6', subtitle: 'ANDRIOS Club', date: '2021-22',
@@ -221,8 +221,8 @@ function initTimelineModal() {
             description: 'Top 100 teams in state-level competition for Smart Vegetation Management solution.', link: 'achievements.html'
         },
         'Data Scientist': {
-            step: 'Step 14', subtitle: 'L&T Realty', date: 'Dec 2024',
-            description: 'Developing voice bots and implementing process automation using ML.', link: 'experience.html'
+            step: 'Step 14', subtitle: 'L&T Realty', date: 'Dec 2024 - Jun 2025',
+            description: 'Worked on voice bots and process automation using ML.', link: 'experience.html'
         },
         'PGDM': {
             step: 'Step 15', subtitle: 'Great Lakes Institute of Management', date: '2025-27',
