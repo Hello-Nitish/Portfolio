@@ -1001,3 +1001,11 @@
     }
 }
 
+/* Phone widths: the timeline is scaled to about a third, which makes the labels unreadable.
+   Each planet keeps its name for screen readers and opens its full details in the popup. */
+@media (max-width: 768px) {
+    .planet-node .planet-info {
+        display: none;
+    }
+}
+
