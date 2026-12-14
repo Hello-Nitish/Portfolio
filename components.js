@@ -93,8 +93,8 @@ const searchIndex = [
     // --- Skills ---
     { title: 'Generative AI', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'Building LLM workflows, prompt engineering, and GenAI solutions', keywords: 'gen ai generative ai llm prompt artificial intelligence' },
     { title: 'Vibe Coding', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'AI-assisted rapid software development and prototyping', keywords: 'vibe coding ai coding assistant prototyping rapid development' },
-    { title: 'Agentic AI', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'Designing autonomous AI agents and workflow orchestration', keywords: 'agentic ai ai agents workflow automation autonomous systems' },
-    { title: 'Data Analytics', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'Business analytics, data visualization, and statistical analysis', keywords: 'data analytics business analytics tableau visualization statistics' },
+    { title: 'Agentic AI', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'Designing autonomous AI agents and workflow orchestration', keywords: 'agentic ai ai agents workflow automation autonomous systems n8n' },
+    { title: 'Data Analytics', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'Business analytics, data visualization, and statistical analysis', keywords: 'data analytics business analytics tableau visualization statistics jupyter knime' },
     { title: 'Product Management', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'Product lifecycle management, user research, and strategy', keywords: 'product management pm lifecycle strategy roadmap user research' },
     { title: 'Supply Chain Management', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'Operations, demand forecasting, and inventory management', keywords: 'supply chain management operations demand forecasting inventory logistics' },
     { title: 'Linux & System Admin', url: 'index.html', category: 'Skill', icon: '🛠️', snippet: 'Ubuntu server administration and shell scripting', keywords: 'linux system admin ubuntu server shell bash' },
@@ -149,11 +149,15 @@ const searchIndex = [
     { title: 'GDSC Coordinator', url: 'volunteering.html', category: 'Leadership', icon: '👔', snippet: 'Google Developer Student Clubs coordinator organizing tech workshops', keywords: 'google developer student clubs gdsc coordinator volunteer hackathon event' },
     { title: 'ANDRIOS Club President', url: 'volunteering.html', category: 'Leadership', icon: '👔', snippet: 'Led ANDRIOS Club organizing 10+ technical workshops and hackathons', keywords: 'andrios club president leadership easwari engineering college workshops' },
     { title: 'Department PRO', url: 'volunteering.html', category: 'Leadership', icon: '👔', snippet: 'Public Relations Officer managing department communications and events', keywords: 'pro public relations officer department communications media' },
-    { title: 'NSS Volunteer', url: 'volunteering.html', category: 'Leadership', icon: '👔', snippet: 'National Service Scheme volunteer organizing community events', keywords: 'nss national service scheme volunteer community events' },
+    { title: 'Founder - World is NFT', url: 'volunteering.html', category: 'Leadership', icon: '👔', snippet: 'Founder of World is NFT, an NFT creation and sales organisation', keywords: 'world is nft founder nft creation sales entrepreneur' },
+    { title: 'Founding Member - WiMAX Community', url: 'volunteering.html', category: 'Leadership', icon: '👔', snippet: 'Head of Digital Media and founding member of the WiMAX Community', keywords: 'wimax community founding member digital media head' },
+    { title: 'NSS Volunteer', url: 'volunteering.html', category: 'Leadership', icon: '👔', snippet: 'National Service Scheme volunteer organizing community events', keywords: 'nss national service scheme volunteer community events energy club engineering college student' },
 
     // --- Blogs/Events ---
     { title: 'Google Cloud Study Jams', url: 'blogs.html', category: 'Blog', icon: '📝', snippet: 'Achieved Tier II in Google Cloud Study Jams and received Google swag', keywords: 'google cloud study jams tier swag gdsc' },
     { title: 'Datronix 2k23 PRO', url: 'blogs.html', category: 'Blog', icon: '📝', snippet: 'Served as PRO for Datronix 2k23 national symposium', keywords: 'datronix 2k23 pro national symposium outreach' },
+    { title: 'Agile Network India Campus Connect', url: 'blogs.html', category: 'Blog', icon: '📝', snippet: 'Event manager for Agile Network India campus series', keywords: 'agile network india campus connect agile event manager student community' },
+    { title: 'Gaming Extravaganza', url: 'blogs.html', category: 'Blog', icon: '📝', snippet: 'Spearheaded national-level virtual gaming event', keywords: 'gaming extravaganza gaming virtual event national level esports' },
     { title: 'Ethical Hacking Workshop', url: 'blogs.html', category: 'Blog', icon: '📝', snippet: 'Organized national-level virtual workshop on ethical hacking and web development', keywords: 'ethical hacking workshop national level virtual web mobile development' },
     { title: 'Techie Conclave 2021', url: 'blogs.html', category: 'Blog', icon: '📝', snippet: 'Organized technical summit connecting students with industry leaders', keywords: 'techie conclave 2021 technical summit industry leaders' }
 ];
