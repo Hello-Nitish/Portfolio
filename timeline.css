@@ -931,6 +931,10 @@
 
 /* --- Print: the cosmic journey becomes a plain step list (Phase 3) --- */
 @media print {
+    .phone-step-list {
+        display: none !important;
+    }
+
     #roadmap {
         min-height: 0 !important;
         height: auto !important;
@@ -998,6 +1002,63 @@
 
     .planet-node .planet-info {
         pointer-events: auto;
+    }
+}
+
+/* Readable step list shown under the timeline on phones only */
+.phone-step-list {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .phone-step-list {
+        display: block;
+        list-style: none;
+        margin: 0 auto;
+        padding: 0.5rem 1rem 1.5rem;
+        max-width: 560px;
+    }
+
+    .phone-step-list li + li {
+        margin-top: 0.5rem;
+    }
+
+    .phone-step-list a {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.15rem 0.75rem;
+        padding: 0.75rem 0.9rem;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        background: rgba(10, 15, 30, 0.6);
+        color: #e2e8f0;
+        text-decoration: none;
+    }
+
+    .phone-step-list .psl-step {
+        grid-row: span 2;
+        align-self: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #60a5fa;
+        white-space: nowrap;
+    }
+
+    .phone-step-list .psl-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .phone-step-list .psl-sub {
+        font-size: 0.85rem;
+        color: #94a3b8;
+    }
+
+    .phone-step-list .psl-date {
+        grid-column: 2;
+        font-size: 0.75rem;
+        color: #7dd3fc;
     }
 }
 

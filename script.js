@@ -153,9 +153,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Timeline Modal System
     initTimelineModal();
+    buildPhoneStepList();
 
     initSpaceshipAnimation();
 });
+
+// Phones scale the timeline too far for its labels, so the same steps are also listed as readable text
+function buildPhoneStepList() {
+    const roadmap = document.getElementById('roadmap');
+    const nodes = document.querySelectorAll('.planet-node');
+    if (!roadmap || nodes.length === 0 || document.querySelector('.phone-step-list')) return;
+
+    const list = document.createElement('ol');
+    list.className = 'phone-step-list';
+    list.setAttribute('aria-label', 'Career timeline steps');
+
+    nodes.forEach(node => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = node.getAttribute('href') || '#';
+
+        const step = document.createElement('span');
+        step.className = 'psl-step';
+        step.textContent = node.querySelector('.stage-label')?.textContent || '';
+
+        const title = document.createElement('span');
+        title.className = 'psl-title';
+        title.textContent = node.querySelector('h3')?.textContent || '';
+
+        const sub = document.createElement('span');
+        sub.className = 'psl-sub';
+        sub.textContent = node.querySelector('.planet-info p')?.textContent || '';
+
+        const date = document.createElement('span');
+        date.className = 'psl-date';
+        date.textContent = node.querySelector('.date-tag')?.textContent || '';
+
+        link.append(step, title, sub, date);
+
+        item.appendChild(link);
+        list.appendChild(item);
+    });
+
+    roadmap.after(list);
+}
 
 // Extracted Modal Logic
 function initTimelineModal() {
