@@ -332,6 +332,16 @@ function initTimelineModal() {
         }
     });
 
+    // Planet labels are hidden on phones, so give each planet an accessible name from its own text
+    document.querySelectorAll('.planet-node').forEach(node => {
+        const parts = [
+            node.querySelector('.stage-label')?.textContent,
+            node.querySelector('h3')?.textContent,
+            node.querySelector('.planet-info p')?.textContent
+        ];
+        node.setAttribute('aria-label', parts.filter(Boolean).join(', '));
+    });
+
     document.querySelectorAll('.planet-node').forEach(node => {
         node.addEventListener('click', (e) => {
             if (e.ctrlKey || e.metaKey || e.shiftKey) return;
