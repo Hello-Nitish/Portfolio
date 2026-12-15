@@ -1,32 +1,38 @@
 # Nitish Kumar P — Portfolio
 
 [![Live site](https://img.shields.io/badge/Live-nitishkumar.online-000000?style=flat-square&logo=firefox&logoColor=white)](https://nitishkumar.online/)
-[![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](#)
-[![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)](#)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#)
+[![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 
-Personal portfolio for **Nitish Kumar P**: PGDM Candidate '27 at Great Lakes Institute of Management, with a background in data science and AI.
+Personal portfolio for **Nitish Kumar P**, PGDM Candidate '27 at Great Lakes Institute of Management, with a background in data science and AI.
 
-🌐 **Live:** [nitishkumar.online](https://nitishkumar.online/)
+🌐 **Live site:** [nitishkumar.online](https://nitishkumar.online/)
+
+---
 
 ## ✨ What's inside
 
 | Page | Contents |
 | :--- | :--- |
-| `index.html` | Profile, technical skills, a timeline of education and experience, and featured projects |
-| `experience.html` | Internships and work experience |
-| `education.html` | Academic history |
-| `achievements.html` | Awards and certifications |
-| `volunteering.html` | Volunteering and student-club roles |
-| `blogs.html` | Writing |
-| `lets_connect.html` | Contact form |
+| [`index.html`](index.html) | Profile, technical skills, a timeline of education and experience, and featured projects |
+| [`experience.html`](experience.html) | Internships and work experience |
+| [`education.html`](education.html) | Academic history |
+| [`achievements.html`](achievements.html) | Awards and certifications |
+| [`volunteering.html`](volunteering.html) | Volunteering and student-club roles |
+| [`blogs.html`](blogs.html) | Writing |
+| [`lets_connect.html`](lets_connect.html) | Contact form |
+
+---
 
 ## 🛠️ Built with
 
 - Plain **HTML**, **CSS** and **JavaScript**. No framework and no build step.
 - Custom CSS for layout, timeline and motion (`style.css`, `timeline.css`, `scroll_progress_timeline.css`).
 - Small scripts for background particles, parallax and shared components (`particles.js`, `parallax.js`, `components.js`, `script.js`).
-- Hosted on **GitHub Pages** with a custom domain (see `CNAME`).
+- Hosted on **GitHub Pages** with a custom domain (see [`CNAME`](CNAME)).
+
+---
 
 ## 🚀 Run locally
 
@@ -40,6 +46,8 @@ python -m http.server 8000
 ```
 
 Then visit `http://localhost:8000`.
+
+---
 
 ## 📁 Project structure
 
@@ -57,9 +65,19 @@ Then visit `http://localhost:8000`.
 └── CNAME                    # Custom domain for GitHub Pages
 ```
 
+---
+
+## 🐞 Feedback
+
+Spotted a broken link or a layout issue? Please [open an issue](https://github.com/Hello-Nitish/Portfolio/issues).
+
+---
+
 ## 📄 License
 
 This is a personal site. The content (text, photos and project descriptions) is © Nitish Kumar P. Please ask before reusing it.
+
+---
 
 ## 📬 Connect
 
