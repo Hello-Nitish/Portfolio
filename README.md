@@ -9,9 +9,19 @@ Personal portfolio for **Nitish Kumar P**, PGDM Candidate '27 at Great Lakes Ins
 
 🌐 **Live site:** [nitishkumar.online](https://nitishkumar.online/)
 
+<p align="center">
+  <img src=".github/readme/hero.svg" width="100%" alt="A browser window showing the portfolio at nitishkumar.online, cycling through its seven pages." />
+</p>
+
 ---
 
 ## ✨ What's inside
+
+The home page is the hub and links to six more pages. Each page is a plain HTML file, so the whole site is easy to read, edit and host.
+
+<img src=".github/readme/map.svg" width="100%" alt="Site map: the home page links to experience, education, awards, volunteering, blogs and contact." />
+
+### Page by page
 
 | Page | Contents |
 | :--- | :--- |
