@@ -4,7 +4,7 @@
  * No dependencies. script.js loads this file only when the section is close to the viewport.
  * If WebGL2 is missing, too slow or the context is lost, the CSS version of the timeline shows instead.
  *
- * Frame: space -> black holes -> path -> trail -> planets/satellites -> ship -> grade
+ * Frame: space -> black holes -> path -> trail -> badges -> ship -> grade
  */
 (() => {
     const roadmap = document.getElementById('roadmap');
@@ -135,88 +135,29 @@ void main(){float d=q.x*uW/uK,s=q.y/uK,a=abs(d),w=1.-q.x*q.x;
     const TRAIL_FS = HEAD + `in vec3 q;in float vy;uniform float uAlpha;out vec4 o;
 void main(){float a=q.y;o=vec4(vec3(.5,.62,.8)*smoothstep(.16*a+.05,.05*a,abs(q.x))*a*a*uAlpha,0.);}`;
 
-    // Planets: ray-cast spheres with procedural height, bump lighting, clouds and scattering at the limb
-    // One program per surface type, and loop bounds passed as a uniform: both keep Direct3D compile times short
-    const PLANET_FS = (type) => HEAD + `#define TYPE ${type}\n` + NOISE.replace('for(int i=0;i<o;i++)', 'for(int i=0;i<o*uOne;i++)').replace('float h31', 'uniform int uOne;\nfloat h31') + `in vec2 v;uniform float uTime,uSeed,uRot,uTilt,uUnit,uHover;
-uniform vec3 uA,uB,uCc,uAtm,uL;uniform vec4 uF;out vec4 o;
-mat2 rt(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-float crater(vec3 p,float sc){p*=sc;vec3 i=floor(p),f=fract(p);float h=0.;
- for(int q=0;q<27*uOne;q++){vec3 g=vec3(q%3,(q/3)%3,q/9)-1.;vec3 r=h33(i+g+uSeed);
-  float rad=.18+.34*r.x*r.x;float d=length(g+r-f)/rad;
-  if(d<1.5)h+=(d<1.?(d*d-1.)*.55:0.)+.28*exp(-pow((d-1.)*5.,2.));}
- return h/sc;}
-float hgt(vec3 p){
-
-#if TYPE==0
- return fbm(p*1.9+uSeed+.9*fbm(p*1.3+uSeed*2.,3),6);
-#elif TYPE==1
- float a=fbm(p*2.1+uSeed+1.1*fbm(p*vec3(1.,2.6,1.)+uSeed,3),6);float c=abs(ns(p*2.6+uSeed*3.)-.5);
-  return a-.22*smoothstep(.07,0.,c)*uF.x+crater(p,3.2)*.35;
-#else
- return fbm(p*2.4+uSeed,5)*.35+crater(p,1.9)*1.15+crater(p+4.,4.3)*.9;
-#endif
-}
+    // Milestone badge: a thin rounded slab, ray-marched so it has real edges, with the logo on both faces.
+    // The logo colours go through the inverse of the final grade, so brands keep their own colours.
+    const BADGE_FS = HEAD + `in vec2 v;uniform mat3 uR;uniform vec3 uL,uEdge;uniform sampler2D uT;uniform vec2 uCell;uniform float uUnit,uSheen,uHover;out vec4 o;
+float sd(vec3 p){vec2 q=abs(p.xy)-vec2(.66);float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.3;
+ vec2 w=vec2(d,abs(p.z)-.1);return min(max(w.x,w.y),0.)+length(max(w,0.))-.04;}
+vec3 ungrade(vec3 y){y=min(y,.93);vec3 a=2.43*y-2.51,b=.59*y-.03;return (-b-sqrt(max(b*b-.56*a*y,0.)))/(2.*a)/.92;}
 void main(){
- float r=length(v),fw=1.3/uUnit; vec3 col=vec3(0); float al=0.;
- float rl=length(uL.xy); vec2 l2=uL.xy/rl;
- // ring geometry (uF.w > 0): an ellipse in the plane of the tilted equator
- vec4 rg=vec4(0);
- if(uF.w>0.){vec2 e=rt(-uTilt)*v; vec2 k=vec2(e.x,e.y/.3); float rr=length(k);
-  float m=smoothstep(1.38,1.44,rr)*smoothstep(2.18,2.1,rr); float bd=.45+.55*ns(vec3(rr*24.,3.,uSeed));
-  bd*=1.-.8*smoothstep(.03,.0,abs(rr-1.84)); float front=step(e.y,0.);
-  float sh=front>.5?1.:smoothstep(.75,1.15,length(v-l2*-1.*dot(v,-l2)*step(0.,dot(v,-l2))));
-  rg=vec4(mix(uA,uCc,ns(vec3(rr*9.,1.,uSeed)))*(.35+.75*sh)*bd,m*bd*.85); rg.rgb*=rg.a;
-  if(front<.5&&r<1.)rg=vec4(0);}
- if(r<1.+fw){
-  float z=sqrt(max(1.-r*r,0.)); vec3 N=vec3(v,z);
-  vec3 P=N; P.xy=rt(uTilt)*P.xy; P.xz=rt(uRot)*P.xz;
-  float e=max(1.6/uUnit,.012),hs[4];
-  for(int i=0;i<4*uOne;i++)hs[i]=hgt(P+e*vec3(i==1,i==2,i==3));
-  float h=hs[0]; vec3 g=(vec3(hs[1],hs[2],hs[3])-h)/e;
-  g-=P*dot(g,P); g.xz=rt(-uRot)*g.xz; g.xy=rt(-uTilt)*g.xy;
-  float cl=0.,sea=0.,emi=0.; vec3 a; float bump=.32;
-#if TYPE==0
-   float land=smoothstep(uF.x,uF.x+.018,h),hi=smoothstep(uF.x+.03,uF.x+.2,h);
-   vec3 oc=mix(uA*.32,uA,smoothstep(uF.x-.16,uF.x,h)); vec3 ld=mix(uB,uCc,hi);
-   a=mix(oc,ld,land); float ice=smoothstep(.76,.84,abs(P.y)+.16*(h-.5)); a=mix(a,vec3(.8,.88,.95),ice);
-   sea=(1.-land)*(1.-ice); bump*=land;
-   vec3 cp=P; cp.xz=rt(uTime*.014)*cp.xz; float w=fbm(cp*2.2+uSeed*1.7,4);
-   cl=smoothstep(.5,.74,fbm(cp*vec3(2.6,4.2,2.6)+w*1.9+uSeed,5))*uF.z;
-   emi=land*uF.y*smoothstep(.62,.8,ns(P*17.))*smoothstep(.35,.65,ns(P*5.+3.))*(1.-cl);
-#elif TYPE==1
-   float b=ns(vec3(P.x*1.4,P.y*5.5+h*2.5,P.z*1.4)+uSeed);
-   a=mix(uB,uA,smoothstep(.28,.62,h)); a=mix(a,uCc,smoothstep(.45,.8,b)*.6);
-   a=mix(a,vec3(.86,.84,.82),smoothstep(.84,.9,abs(P.y)+.12*(h-.4))*uF.z);
-   float cr=abs(ns(P*2.6+uSeed*3.)-.5)+.12*(ns(P*9.)-.5); emi=uF.y*smoothstep(.035,.0,abs(cr)); bump=.42;
-#else
-   float m=smoothstep(.4,.62,fbm(P*1.25+uSeed*2.,4)); a=mix(uA,uB,m*uF.x); a*=.75+.6*ns(P*7.+uSeed); a=mix(a,uCc,smoothstep(.03,.12,h-.18)*.5);
-   float ck=abs(fbm(P*2.3+uSeed,4)-.47); a=mix(a,uCc,smoothstep(.018,.0,ck)*uF.z); bump=.95;
-#endif
-  vec3 Nb=normalize(N-g*bump); float raw=dot(N,uL),nl=dot(Nb,uL);
-  float day=smoothstep(-.12,.22,raw); float df=max(nl,0.)*day;
-  vec3 H=normalize(uL+vec3(0,0,1));
-  col=a*(df*1.75+vec3(.006,.009,.018));
-  col+=sea*day*vec3(1.,.93,.82)*(pow(max(dot(N,H),0.),90.)*2.6+pow(max(dot(N,H),0.),14.)*.16);
-  col=mix(col,vec3(1.)*(max(raw+.06,0.)*1.45+.006),cl*.88);
-  // sunset tint along the terminator of worlds with air
-  col*=mix(vec3(1.),vec3(1.25,.82,.6),exp(-pow(raw*7.-.6,2.))*uF.z*float(TYPE==0));
-  vec3 ec=TYPE==0?vec3(1.,.66,.28):vec3(1.,.24,.04);
-  col+=ec*emi*(TYPE==0?smoothstep(.08,-.18,raw)*2.2:1.1+.5*sin(uTime*1.3+P.x*6.));
-  float rim=pow(1.-z,3.2); col+=uAtm*rim*smoothstep(-.1,.7,raw)*.28*(1.+uHover*.8);
-  al=smoothstep(1.+fw,1.-fw,r); col*=al;
- }
- col=col*(1.-rg.a)+rg.rgb; al=al+rg.a*(1.-al);
- o=vec4(col,al);}`;
+ vec3 ro=v.x*vec3(uR[0].x,uR[1].x,uR[2].x)+v.y*vec3(uR[0].y,uR[1].y,uR[2].y),rd=-vec3(uR[0].z,uR[1].z,uR[2].z);
+ ro-=rd*1.6; float t=0.,at=0.,d,near=1e3,px=1.2/uUnit;
+ for(int i=0;i<36;i++){d=sd(ro+rd*t);if(d<near){near=d;at=t;}if(d<.002||t>3.4)break;t+=d;}
+ float al=smoothstep(px,0.,near); if(al<=0.)discard;
+ vec3 p=ro+rd*at; vec2 e=vec2(.004,0.);
+ vec3 n=normalize(vec3(sd(p+e.xyy)-sd(p-e.xyy),sd(p+e.yxy)-sd(p-e.yxy),sd(p+e.yyx)-sd(p-e.yyx))+1e-6);
+ vec3 N=uR*n; float nl=max(dot(N,uL),0.),nh=max(dot(N,normalize(uL+vec3(0,0,1))),0.);
+ vec2 f=vec2(p.x*(p.z<0.?-1.:1.),-p.y)/.96*.5+.5;
+ vec3 tex=pow(texture(uT,(uCell+clamp(f,.012,.988))*vec2(.2,.25)).rgb,vec3(2.2));
+ vec3 face=tex*(.74+.4*nl+.08*uHover)+pow(nh,40.)*.05;
+ face+=(.1+tex*.12)*smoothstep(.2,0.,abs(p.x*.8+p.y*.45-uSheen));
+ vec3 edge=uEdge*(.16+.95*nl)+pow(nh,24.)*.35;
+ float flat_=smoothstep(.93,.99,abs(n.z))*smoothstep(.0,.02,.945-max(abs(p.x),abs(p.y)));
+ o=vec4(ungrade(mix(edge,face,flat_))*al,al);}`;
 
-    // Arrival ring (mode 1) and hover reticle (mode 2)
-    const FX_FS = HEAD + `in vec2 v;uniform int uMode;uniform float uA,uTime;uniform vec3 uCol;out vec4 o;
-void main(){float r=length(v),g=0.;
- if(uMode==1){float R=.3+.65*(1.-pow(1.-uA,3.));g=exp(-pow((r-R)*60.,2.))*pow(1.-uA,2.)*.3;}
- else{float a=atan(v.y,v.x)+uTime*.5;float s=smoothstep(.12,.2,abs(fract(a/1.5708)-.5));
-  g=exp(-pow((r-.86)*70.,2.))*s*.95+exp(-pow((r-.94)*90.,2.))*.22;g*=uA;}
- o=vec4(uCol*g*smoothstep(1.,.93,r),0.);}`;
-
-    // Lit metal for the ship and the gold satellites
+    // Lit metal for the ship
     const MESH_VS = HEAD + `layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec3 aC;layout(location=3) in vec2 aM;
 uniform mat3 uR;uniform vec2 uRes,uC;uniform float uS;out vec3 n,c,p;out vec2 m;
 void main(){p=uR*aP;n=uR*aN;c=aC;m=aM;vec2 s=uC+vec2(p.x,-p.y)*uS;gl_Position=vec4(s.x/uRes.x*2.-1.,1.-s.y/uRes.y*2.,-p.z*.3,1.);}`;
@@ -242,7 +183,7 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
     const programs = {};
     const sources = {
         nebula: [FULL_VS, NEB_FS], space: [FULL_VS, SPACE_FS], hole: [QUAD_VS, HOLE_FS], path: [STRIP_VS, PATH_FS],
-        trail: [STRIP_VS, TRAIL_FS], planet0: [QUAD_VS, PLANET_FS(0)], planet1: [QUAD_VS, PLANET_FS(1)], planet2: [QUAD_VS, PLANET_FS(2)], fx: [QUAD_VS, FX_FS], mesh: [MESH_VS, MESH_FS],
+        trail: [STRIP_VS, TRAIL_FS], badge: [QUAD_VS, BADGE_FS], mesh: [MESH_VS, MESH_FS],
         post: [FULL_VS, POST_FS]
     };
     for (const [name, pair] of Object.entries(sources)) {
@@ -267,7 +208,7 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
     function set(k, v) {
         const { p, u } = current;
         if (!(k in u)) {
-            u[k] = { at: gl.getUniformLocation(p, k), int: ['uOne', 'uMode', 'uT', 'uNeb', 'uBl'].includes(k) };
+            u[k] = { at: gl.getUniformLocation(p, k), int: ['uT', 'uNeb'].includes(k) };
         }
         const { at, int } = u[k];
         if (!at) return;
@@ -281,34 +222,12 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
     // ---------------------------------------------------------------- scene data
     const rgb = (hex) => [16, 8, 0].map((s) => Math.pow(((hex >> s) & 255) / 255, 2.2));
     const LIGHT = (() => { const v = [-0.66, 0.52, 0.42], l = Math.hypot(...v); return v.map((x) => x / l); })();
-    const EARTH = 0, MARS = 1, MOON = 2, SAT = 3;
-    // One entry per milestone, in page order. f = type-specific: earth [sea, city lights, clouds], mars [canyons, lava, ice caps, ring], moon [maria, -, ice cracks]
-    const WORLDS = [
-        { t: EARTH, a: 0x1c6fd0, b: 0x3f8a4a, c: 0xb59a62, atm: 0x5aa8ff, f: [0.52, 0, 0.75, 0], tilt: 0.3, spin: 0.11 },   // 10th Grade
-        { t: EARTH, a: 0x0f9aa8, b: 0x6aa84f, c: 0xe0c98a, atm: 0x58e0e8, f: [0.57, 0, 0.6, 0], tilt: -0.35, spin: 0.09 },  // 12th Grade
-        { t: MARS, a: 0xc8562a, b: 0x7a2c16, c: 0xe39a62, atm: 0xff9a66, f: [1, 0, 1, 0], tilt: 0.25, spin: 0.08 },         // Volunteering
-        { t: MARS, a: 0xd9a066, b: 0x8c5a32, c: 0xf2d2a0, atm: 0xffc98a, f: [0.4, 0, 0, 0], tilt: -0.2, spin: 0.1 },        // Secretary
-        { t: EARTH, a: 0x1658b8, b: 0x2f7d3c, c: 0x8d7a4c, atm: 0x4c9dff, f: [0.47, 0.6, 0.85, 0], tilt: 0.41, spin: 0.08 }, // B.Tech
-        { t: MARS, a: 0x4a2420, b: 0x1d1012, c: 0x7a3a2a, atm: 0xff5a2a, f: [1, 1, 0, 0], tilt: 0.15, spin: 0.07 },         // President
-        { t: MARS, a: 0xb5472f, b: 0x5e1f1c, c: 0xd98a5a, atm: 0xff8060, f: [0.8, 0, 0.8, 0], tilt: -0.4, spin: 0.09 },     // PRO
-        { t: SAT, v: 0 },                                                                                                   // Winner
-        { t: MOON, a: 0xa8a7a4, b: 0x55585e, c: 0xe8e6e0, atm: 0x8fa6c8, f: [0.8, 0, 0, 0], tilt: 0.1, spin: 0.06 },        // NSIC
-        { t: MARS, a: 0xcf8a4a, b: 0x9a5a30, c: 0xf0d0a4, atm: 0xffb070, f: [0.1, 0, 0, 1], tilt: 0.38, spin: 0.12 },       // Coordinator
-        { t: MOON, a: 0x9fb6c9, b: 0x5d7f9c, c: 0xe6f4ff, atm: 0x9fd4ff, f: [0.6, 0, 0.9, 0], tilt: -0.3, spin: 0.07 },     // FSS
-        { t: SAT, v: 1 },                                                                                                   // Top 100
-        { t: MOON, a: 0x7d756d, b: 0x3a3634, c: 0xc4b8a8, atm: 0xa89c90, f: [1, 0, 0, 0], tilt: 0.35, spin: 0.05 },         // Zigma
-        { t: MOON, a: 0xc6c2ba, b: 0x74767c, c: 0xffffff, atm: 0xa8bcdc, f: [0.9, 0, 0, 0], tilt: -0.15, spin: 0.05 },      // L&T Realty
-        { t: EARTH, a: 0x1450c0, b: 0x2c8a4e, c: 0xa08a58, atm: 0x62b4ff, f: [0.5, 1, 0.8, 0], tilt: 0.38, spin: 0.06 },    // PGDM
-        { t: SAT, v: 2 },                                                                                                   // Certified
-        { t: MOON, a: 0xd2b48c, b: 0x8a6a4c, c: 0xfff0d4, atm: 0xffd9a0, f: [0.7, 0, 0.35, 0], tilt: 0.22, spin: 0.06 }     // Business Trainee
-    ];
-    const nodes = [...roadmap.querySelectorAll('.planet-node')].map((el, i) => {
-        const w = WORLDS[i % WORLDS.length];
-        return {
-            el, w, x: 0, y: 0, r: 0, s: 0, hover: 0, want: 0, hit: -1, passed: null, seed: 3.7 + i * 5.31,
-            a: rgb(w.a || 0), b: rgb(w.b || 0), c: rgb(w.c || 0), atm: rgb(w.atm || 0xffc860)
-        };
-    });
+    const SILVER = rgb(0xaab6cc), GOLD = rgb(0xe8bd6a);
+    // Badges sit in assets/journey_badges.webp in page order, five to a row
+    const nodes = [...roadmap.querySelectorAll('.planet-node')].map((el, i) => ({
+        el, x: 0, y: 0, r: 0, hover: 0, want: 0, hit: -1, passed: null, cell: [i % 5, Math.floor(i / 5)],
+        edge: el.getAttribute('href') === 'achievements.html' ? GOLD : SILVER
+    }));
     const holes = [...roadmap.querySelectorAll('.wormhole')].map((el, i) => ({ el, x: 0, y: 0, tilt: i ? 0.2 : 0.17, roll: i ? -0.24 : 0.2, spin: i ? -1 : 1 }));
 
     // ---------------------------------------------------------------- meshes
@@ -352,7 +271,7 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
         gl.bindVertexArray(null);
         return { vao, n: out.length / 11 };
     }
-    const HULL = rgb(0xc9ced8), DARK = rgb(0x4a5566), GOLD = rgb(0xffc04a), CELL = rgb(0x1b3f9a), WARM = rgb(0xffd9a0), ION = rgb(0x7cc4ff);
+    const HULL = rgb(0xc9ced8), DARK = rgb(0x4a5566), WARM = rgb(0xffd9a0), ION = rgb(0x7cc4ff);
     const spinX = (a) => (p) => [p[0], p[1] * Math.cos(a) - p[2] * Math.sin(a), p[1] * Math.sin(a) + p[2] * Math.cos(a)];
 
     // The habitat ring turns around the ship's axis of travel (+x)
@@ -384,24 +303,6 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
             g.tube(-0.76, 0.1, -0.73, 0.1, 10, ION, [0, 4.5], at, dir);
         }
     });
-    const sats = [2, 3, 2].map((count, kind) => mesh((g) => {
-        g.box([0, 0, 0], [0.62, 0.72, 0.6], GOLD, [0.92, 0]);
-        g.box([0, 0.4, 0], [0.46, 0.1, 0.46], HULL, [0.8, 0]);
-        g.box([0, -0.4, 0], [0.5, 0.1, 0.5], DARK, [0.8, 0]);
-        g.box([0.12, 0.08, 0.31], [0.16, 0.16, 0.04], ION, [0, 1.4]);
-        for (const sd of [-1, 1]) {
-            g.box([sd * 0.42, 0, 0], [0.28, 0.05, 0.05], HULL, [0.8, 0]);
-            for (let i = 0; i < count; i++) for (let j = 0; j < 2; j++) {
-                g.box([sd * (0.75 + i * 0.41), (j - 0.5) * 0.42, 0], [0.38, 0.39, 0.03], kind === 2 ? rgb(0x4a2a8c) : CELL, [0.55, 0.12]);
-            }
-            g.box([sd * (0.55 + count * 0.205), 0, -0.02], [count * 0.41, 0.03, 0.04], GOLD, [0.9, 0]);
-        }
-        const up = (p) => [p[1], p[0], -p[2]];
-        g.tube(0.42, 0.04, 0.66, 0.04, 8, HULL, [0.8, 0], up);
-        if (kind !== 1) { g.tube(0.8, 0.36, 0.62, 0.06, 20, HULL, [0.6, 0], up); g.tube(0.72, 0.025, 1.0, 0.025, 6, GOLD, [0.9, 0.3], up); }
-        else g.tube(0.62, 0.02, 1.25, 0.02, 6, GOLD, [0.9, 0.3], up);
-    }));
-
     const mul = (a, b) => { const o = []; for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) o.push(a[r] * b[c * 3] + a[3 + r] * b[c * 3 + 1] + a[6 + r] * b[c * 3 + 2]); return o; };
     const rotX = (a) => [1, 0, 0, 0, Math.cos(a), Math.sin(a), 0, -Math.sin(a), Math.cos(a)];
     const rotY = (a) => [Math.cos(a), 0, -Math.sin(a), 0, 1, 0, Math.sin(a), 0, Math.cos(a)];
@@ -534,8 +435,6 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
             n.x = n.el.offsetLeft * k;
             n.y = n.el.offsetTop * k;
             n.r = n.el.querySelector('.planet').offsetWidth / 2 * k * view.art;
-            let best = 1e9;
-            pts.forEach((p) => { const d = Math.hypot(p[0] - n.x, p[1] - n.y); if (d < best) { best = d; n.s = p[2]; } });
         });
         holes.forEach((h) => { h.x = h.el.offsetLeft * k; h.y = h.el.offsetTop * k; });
     }
@@ -609,30 +508,17 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
             if (n.passed === false && passed && !still) n.hit = time;
             n.passed = passed;
             if (!visible(y, n.r * 4)) continue;
-            const r = n.r * (1 + 0.13 * n.hover), bob = still ? 0 : Math.sin(time * 0.7 + i * 1.9) * 2 * k;
-            if (n.w.t === SAT) {
-                gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
-                use('mesh', { uRes: res, uL: LIGHT, uTime: 0 });
-                const rot = mul(rotZ(0.3 - n.w.v * 0.28), mul(rotX(0.42), rotY(0.5 * Math.sin(time * 0.28 + i) + 0.35)));
-                drawMesh(sats[n.w.v], x, y + bob, r * (n.w.v === 1 ? 1.2 : 1.42), rot, 1);
-                gl.disable(gl.DEPTH_TEST);
-            } else {
-                const ext = n.w.f[3] ? 2.3 : 1.65;
-                use(`planet${n.w.t}`, {
-                    uRes: res, uOne: 1, uTime: time, uSeed: n.seed, uRot: time * n.w.spin + n.seed, uTilt: n.w.tilt, uHover: n.hover,
-                    uA: n.a, uB: n.b, uCc: n.c, uAtm: n.atm, uL: LIGHT, uF: n.w.f
-                });
-                const ringed = n.w.f[3] ? 0.8 : 1;
-                quad(x, y, r * ringed * ext, r * ringed);
-            }
-            if (n.hit >= 0 && time - n.hit < 1.5) {
-                use('fx', { uRes: res, uMode: 1, uA: (time - n.hit) / 1.5, uTime: time, uCol: n.atm });
-                quad(x, y, r * 2.5, r * 2.5);
-            }
-            if (n.hover > 0.02) {
-                use('fx', { uRes: res, uMode: 2, uA: n.hover, uTime: time, uCol: [0.5, 0.78, 1] });
-                quad(x, y, r * 1.75, r * 1.75);
-            }
+            // A slow swing, one full turn as the reader reaches it, and square to the viewer on hover
+            const turn = n.hit < 0 ? 1 : smooth(0, 1.3, time - n.hit), calm = 1 - n.hover;
+            const yaw = (still ? 0.3 : Math.sin(time * 0.55 + i * 1.7) * 0.42) * calm + turn * Math.PI * 2;
+            const pitch = (still ? 0.1 : 0.1 + Math.sin(time * 0.43 + i) * 0.07) * calm;
+            const r = n.r * (1 + 0.1 * n.hover), bob = still ? 0 : Math.sin(time * 0.7 + i * 1.9) * 2 * k;
+            gl.bindTexture(gl.TEXTURE_2D, badges);
+            use('badge', {
+                uRes: res, uT: 0, uL: LIGHT, uR: mul(rotX(pitch), rotY(yaw)), uCell: n.cell, uEdge: n.edge, uHover: n.hover,
+                uSheen: still ? 9 : ((time * 0.35 + i * 0.37) % 2.6) * 2 - 1.6
+            });
+            quad(x, y + bob, r * 1.35, r);
         }
 
         if (shipSeen) {
@@ -717,6 +603,20 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
         n.el.addEventListener('focus', on); n.el.addEventListener('blur', off);
     });
 
+    // The logos, loaded as one image
+    let badges = null;
+    const sheet = new Image();
+    sheet.onload = () => {
+        badges = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, badges);
+        try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); } catch { return; }
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LOD, 2);
+        begin();
+    };
+    sheet.src = 'assets/journey_badges.webp';
+
     // Let the driver compile in the background, then start
     function begin() {
         const all = Object.entries(programs);
@@ -733,5 +633,4 @@ void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
         bakeNebula();
         watcher.observe(host);
     }
-    begin();
 })();

@@ -852,18 +852,6 @@ button:active, a.visit-link-btn:active {
      margin-top: 0.25rem;
  }
 
- .company-logo {
-     width: 60px;
-     height: 60px;
-     min-width: 60px;
-     min-height: 60px;
-     aspect-ratio: 1 / 1;
-     border-radius: 10px;
-     object-fit: cover;
-     background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(30, 58, 138, 0.15));
-     /* Fallback background while loading */
- }
-
  .hero {
      min-height: 80vh;
      display: flex;
@@ -1230,14 +1218,6 @@ button:active, a.visit-link-btn:active {
          font-size: 0.92rem;
      }
 
-     .company-logo {
-         width: 48px;
-         height: 48px;
-         min-width: 48px;
-         min-height: 48px;
-         border-radius: var(--radius-sm);
-     }
-
      .company-logo-placeholder {
          width: 40px;
          height: 40px;
@@ -1495,12 +1475,6 @@ button:active, a.visit-link-btn:active {
      .form-subtitle {
          font-size: 0.88rem;
          margin-bottom: 1.15rem;
-     }
-
-     /* Scroll-progress timeline (experience page) */
-     .scroll-timeline-wrapper .glass-card {
-         padding: 1.05rem;
-         border-radius: var(--radius-md);
      }
  }
 
@@ -2093,19 +2067,6 @@ button:active, a.visit-link-btn:active {
 
  }
 
- /* Mobile Responsiveness */
-
- /* --- Timeline Refinements (Scroll Progress Timelines) --- */
-
- .scroll-timeline-wrapper .glass-card {
-     transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
- }
-
- .scroll-timeline-wrapper .glass-card:hover {
-     transform: translateY(-6px);
-     box-shadow: var(--shadow-elevated);
- }
-
  /* --- Mobile Extra Small (<=480px) --- */
  @media (max-width: 480px) {
      .container {
@@ -2373,51 +2334,6 @@ button:active, a.visit-link-btn:active {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
 }
 
-/* --- Experience Card Polish & Skills Used Tags --- */
-.company-logo {
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-}
-
-.glass-card:hover .company-logo {
-    border-color: rgba(59, 130, 246, 0.35);
-    transform: scale(1.04);
-}
-
-.skills-used {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
-}
-
-.skills-used span {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.32rem 0.8rem;
-    background: rgba(59, 130, 246, 0.08);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 9999px;
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-    font-weight: 500;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-    user-select: none;
-}
-
-.skills-used span:hover {
-    background: rgba(59, 130, 246, 0.2);
-    border-color: rgba(59, 130, 246, 0.45);
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
-}
-
 .contact-item {
     padding: 0.6rem 0.9rem;
     border-radius: 12px;
@@ -2542,20 +2458,44 @@ button:active, a.visit-link-btn:active {
     }
 
     /* Site chrome and decoration: never printed */
+
+    
     .skip-link,
+
+    
     .brand-logo,
+
+    
     #scroll-progress,
+
+    
     #bg-canvas,
+
+    
     .parallax-layer,
+
+    
     .floating-dock-container,
+
+    
     .floating-search-btn,
+
+    
     #search-modal,
+
+    
     #search-toast,
+
+    
     .sticky-desktop-cta,
+
+    
     .video-wrapper,
+
+    
     section:has(.video-wrapper),
-    .scroll-progress-line,
-    .scroll-timeline-node,
+
+    
     .timeline-connector {
         display: none !important;
     }

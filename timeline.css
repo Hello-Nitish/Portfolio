@@ -169,192 +169,30 @@
     z-index: 50;
 }
 
-/* Planet Sphere (High Fidelity) */
+/* Milestone badge: a tile from assets/journey_badges.webp, picked by --col and --row */
 .planet {
-    width: 64px;
-    /* Balanced Standard */
-    height: 64px;
-    border-radius: 50%;
+    width: 72px;
+    height: 72px;
+    border-radius: 27%;
     position: relative;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
     z-index: 2;
-    overflow: hidden;
+    background: url('assets/journey_badges.webp') calc(var(--col) * 25%) calc(var(--row) * 33.333%) / 500% 400%;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 6px 16px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease;
 }
 
-/* Terminator Line (Day/Night Shadow) */
-.planet::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, transparent 40%, rgba(0, 0, 0, 0.8) 85%, #000 100%);
-    z-index: 3;
-    pointer-events: none;
+.planet.small {
+    width: 64px;
+    height: 64px;
 }
 
-/* --- Celestial Body Styles (Restructured) --- */
-
-/* 1. Type: Planet (Education) - Earth-like */
-.type-planet {
-    background: radial-gradient(circle at 40% 40%, #00b0ff, #005f9e, #001e3c);
-    box-shadow:
-        inset -8px -8px 12px rgba(0, 0, 0, 0.7),
-        /* Deep shadow */
-        inset 2px 2px 5px rgba(255, 255, 255, 0.4);
-    overflow: hidden;
+.planet.large {
+    width: 88px;
+    height: 88px;
 }
 
-/* Continent & Cloud Texture */
-.type-planet::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background-image:
-        /* Clouds */
-        radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.7) 0%, transparent 25%),
-        radial-gradient(ellipse at 20% 70%, rgba(255, 255, 255, 0.6) 0%, transparent 30%),
-        /* Landmasses */
-        radial-gradient(circle at 35% 55%, rgba(56, 142, 60, 0.8) 0%, transparent 20%),
-        radial-gradient(circle at 65% 35%, rgba(76, 175, 80, 0.7) 0%, transparent 25%);
-    filter: blur(1px);
-    opacity: 0.9;
-}
-
-/* 2. Type: Moon (Internships/Jobs) - Rocky & Cratered */
-.type-moon {
-    background: radial-gradient(circle at 35% 35%, #e2e8f0, #94a3b8, #334155);
-    box-shadow:
-        inset -5px -5px 10px rgba(0, 0, 0, 0.9);
-}
-
-/* Craters */
-.type-moon::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background-image:
-        radial-gradient(circle at 30% 60%, rgba(0, 0, 0, 0.3) 15%, #cbd5e1 16%, transparent 18%),
-        /* Big Crater */
-        radial-gradient(circle at 70% 30%, rgba(0, 0, 0, 0.2) 10%, #cbd5e1 11%, transparent 13%),
-        /* Med Crater */
-        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.1) 5%, transparent 7%);
-    /* Small Crater */
-    opacity: 0.8;
-}
-
-/* 3. Type: Dwarf Planet (POR) - Mars/Iron-rich */
-.type-dwarf {
-    background: radial-gradient(circle at 40% 40%, #fdba74, #ea580c, #7c2d12);
-    box-shadow:
-        inset -6px -6px 12px rgba(0, 0, 0, 0.8);
-}
-
-/* Surface Bands / Ice Caps */
-.type-dwarf::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background:
-        linear-gradient(180deg,
-            rgba(255, 255, 255, 0.4) 0%,
-            /* Ice Cap North */
-            transparent 20%,
-            rgba(0, 0, 0, 0.1) 40%,
-            /* Band */
-            transparent 60%,
-            rgba(255, 255, 255, 0.2) 100%
-            /* Ice Cap South */
-        );
-    filter: blur(0.5px);
-}
-
-/* 4. Type: Satellite (Achievements) - Voyager/Mechanical Style */
-.type-satellite {
-    /* Use a square-ish or distinct shape? Let's keep circle base but modify appearance */
-    border-radius: 50%;
-    /* Keep circular container for consistency, but inner look changes */
-    background: radial-gradient(circle at 30% 30%, #fcd34d, #b45309);
-    /* Gold Core */
-    width: 28px;
-    /* Balanced */
-    height: 28px;
-}
-
-/* Voyager Solar Panels */
-.type-satellite::before,
-.type-satellite::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    background: linear-gradient(to bottom, #1e293b, #334155);
-    border: 1px solid #94a3b8;
-    z-index: -1;
-}
-
-/* Wings configuration */
-.type-satellite::before {
-    width: 140%;
-    height: 30%;
-    transform: translate(-50%, -50%);
-}
-
-.type-satellite::after {
-    width: 30%;
-    height: 140%;
-    transform: translate(-50%, -50%) rotate(0deg);
-    display: none;
-    /* Just side wings for Voyager look */
-}
-
-/* Antenna / Dish */
-.type-satellite .planet-shadow {
-    display: none;
-    /* No shadow on the satellite itself since it's emissive/metallic */
-}
-
-/* Specific size adjustments */
-.planet.type-planet.large {
-    width: 86px;
-    height: 86px;
-}
-
-.planet.type-moon.large {
-    width: 70px;
-    height: 70px;
-}
-
-.planet.type-planet.small {
-    width: 54px;
-    height: 54px;
-}
-
-/* Moons shouldn't be huge */
-.planet.type-moon.small {
-    width: 50px;
-    height: 50px;
-}
-
-.planet.type-dwarf {
-    width: 54px;
-    height: 54px;
-}
-
-.planet.type-satellite {
-    width: 44px;
-    height: 44px;
-}
-
-/* Solar panels reach past the satellite's own box */
-.type-satellite + .info-right {
-    margin-left: 2rem;
-}
-
-.type-satellite + .info-right::before {
-    display: none;
+.planet-node:hover .planet {
+    transform: scale(1.08);
 }
 
 .info-left.info-low::before {
@@ -362,7 +200,7 @@
 }
 
 /* --- WebGL scene (cosmic_journey.js) ---
-   Drawn behind the real labels and links. The CSS planets, path, ship and black holes
+   Drawn behind the real labels and links. The CSS badges, path, ship and black holes
    stay in place as the fallback and are only hidden while the scene is running. */
 .cosmic-canvas {
     position: absolute;
@@ -395,16 +233,6 @@
 .cosmic-on .planet-node .planet {
     background: none;
     box-shadow: none;
-}
-
-.cosmic-on .planet-node .planet::before,
-.cosmic-on .planet-node .planet::after {
-    display: none;
-}
-
-/* Hover Effects */
-.planet-node:hover .type-satellite {
-    transform: scale(1.1) rotate(10deg);
 }
 
 /* --- Compact Info Labels --- */
@@ -660,11 +488,6 @@
         height: 56px;
     }
 
-    #roadmap .planet.planet.type-satellite {
-        width: 38px;
-        height: 38px;
-    }
-
     #roadmap .wormhole {
         width: 72px;
         height: 72px;
@@ -738,7 +561,7 @@
 }
 
 .planet {
-    will-change: transform, box-shadow;
+    will-change: transform;
 }
 
 /* --- Timeline Modal Popup --- */

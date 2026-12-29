@@ -214,7 +214,7 @@ function initTimelineModal() {
             description: 'Gained industry experience at NSIC, FSS, and Zigma Tech.', link: 'experience.html'
         },
         'Coordinator': {
-            step: 'Step 10', subtitle: 'Google Developer Student Clubs', date: 'Jan 2024',
+            step: 'Step 10', subtitle: 'Google Developer Student Clubs', date: 'Jan 2024 - May 2024',
             description: 'Organized cloud and AI workshops as GDSC Coordinator.', link: 'volunteering.html'
         },
         'Top 100': {
@@ -247,7 +247,7 @@ function initTimelineModal() {
             description: 'Click "Learn more" to explore this milestone in detail.', link: link
         };
 
-        // Three planets are all titled "Intern": take step, organisation and date from the clicked one
+        // Three milestones are all titled "Intern": take step, organisation and date from the clicked one
         if (title === 'Intern' && triggerNode) {
             const text = (selector) => triggerNode.querySelector(selector)?.textContent || '';
             data = { ...data, step: text('.stage-label'), subtitle: text('.planet-info p'), date: text('.date-tag') };
@@ -333,7 +333,7 @@ function initTimelineModal() {
         }
     });
 
-    // Give each planet a short accessible name from its own label
+    // Give each milestone a short accessible name from its own label
     document.querySelectorAll('.planet-node').forEach(node => {
         const parts = [
             node.querySelector('.stage-label')?.textContent,
@@ -487,134 +487,3 @@ function initSpaceshipAnimation() {
         observer.observe(roadmap);
     });
 }
-
-// --- Left-Aligned Scroll Progress Timeline ---
-function initLeftScrollTimeline() {
-    const wrappers = document.querySelectorAll('.scroll-timeline-wrapper');
-    if (wrappers.length === 0) return;
-
-    // Icon mapping based on data-icon-type attribute
-    const iconMap = {
-        'university': 'fa-university',
-        'college': 'fa-graduation-cap',
-        'school': 'fa-school',
-        'briefcase': 'fa-briefcase',
-        'users': 'fa-users',
-        'award': 'fa-award',
-        'handshake': 'fa-handshake',
-        'heart': 'fa-heart',
-        'bullhorn': 'fa-bullhorn',
-        'leaf': 'fa-leaf'
-    };
-
-    wrappers.forEach(wrapper => {
-        const fill = wrapper.querySelector('.scroll-progress-fill');
-        const track = wrapper.querySelector('.scroll-progress-track');
-        const cards = wrapper.querySelectorAll('[data-timeline-node]');
-
-        if (!fill || cards.length === 0) return;
-
-        // Create node markers and connectors dynamically
-        const nodes = [];
-        cards.forEach((card, index) => {
-            // Get icon type from data attribute
-            const iconType = card.getAttribute('data-icon-type') || 'briefcase';
-            const iconClass = iconMap[iconType] || 'fa-circle';
-
-            // Create icon node
-            const node = document.createElement('div');
-            node.className = 'scroll-timeline-node';
-            node.setAttribute('data-node-index', index);
-            node.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
-            wrapper.appendChild(node);
-
-            // Create horizontal connector
-            const connector = document.createElement('div');
-            connector.className = 'timeline-connector';
-            connector.setAttribute('data-connector-index', index);
-            wrapper.appendChild(connector);
-
-            nodes.push({ element: node, connector: connector, card: card });
-        });
-
-        function updateScrollProgress() {
-            const wrapperRect = wrapper.getBoundingClientRect();
-            const viewportHeight = window.innerHeight;
-            const scrollTrigger = viewportHeight * 0.4; // 40% down viewport
-
-            // Calculate progress (0 to 1) based on wrapper position
-            let progress = 0;
-            if (wrapperRect.top < scrollTrigger) {
-                progress = scrollTrigger - wrapperRect.top;
-            }
-
-            // Get the last card's center position for max progress
-            const lastCard = cards[cards.length - 1];
-            const lastCardRect = lastCard.getBoundingClientRect();
-            const lastCardCenter = lastCardRect.top + (lastCardRect.height / 2) - wrapperRect.top;
-
-            // FIX 3: Cap progress STRICTLY at last card center (glow stops at last icon, not beyond)
-            // The glow should never exceed the last icon position
-            const maxProgress = lastCardCenter;
-            progress = Math.min(Math.max(progress, 0), maxProgress);
-            const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-            if (atBottom) progress = maxProgress;
-
-            // Position nodes, update connectors, and determine active milestone height
-            let activeTargetHeight = 0;
-            nodes.forEach(({ element, connector, card }) => {
-                const cardRect = card.getBoundingClientRect();
-                const cardCenter = cardRect.top + (cardRect.height / 2) - wrapperRect.top;
-
-                // Position node at card center
-                element.style.top = `${cardCenter}px`;
-
-                // Position connector at same vertical position as node
-                connector.style.top = `${cardCenter}px`;
-
-                // Activate node and connector when fill reaches it
-                if (progress >= cardCenter - 20) {
-                    element.classList.add('active');
-                    connector.classList.add('active');
-                    card.classList.add('timeline-active');
-                    activeTargetHeight = cardCenter;
-                } else {
-                    element.classList.remove('active');
-                    connector.classList.remove('active');
-                    card.classList.remove('timeline-active');
-                }
-            });
-
-            // Cleanly lock beam to the latest active milestone node (never dangle in empty space)
-            fill.style.height = `${activeTargetHeight}px`;
-
-            // Set track height to reach last node (background track only)
-            if (track) {
-                track.style.height = `${lastCardCenter + 10}px`;
-            }
-        }
-
-        // Initial positioning
-        updateScrollProgress();
-
-        // Scroll and resize listeners
-        let ticking = false;
-        window.addEventListener('scroll', () => {
-            if (ticking) return;
-            ticking = true;
-            requestAnimationFrame(() => {
-                updateScrollProgress();
-                ticking = false;
-            });
-        }, { passive: true });
-        window.addEventListener('resize', updateScrollProgress, { passive: true });
-    });
-}
-
-// Initialize left scroll timeline
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initLeftScrollTimeline);
-} else {
-    initLeftScrollTimeline();
-}
-

@@ -38,7 +38,7 @@ The home page is the hub and links to six more pages. Each page is a plain HTML 
 ## 🛠️ Built with
 
 - Plain **HTML**, **CSS** and **JavaScript**. No framework and no build step.
-- Custom CSS for layout, timeline and motion (`style.css`, `timeline.css`, `scroll_progress_timeline.css`).
+- Custom CSS for layout, timeline and motion (`style.css`, `pages.css`, `timeline.css`).
 - Small scripts for background particles, parallax and shared components (`particles.js`, `parallax.js`, `components.js`, `script.js`).
 - Hosted on **GitHub Pages** with a custom domain (see [`CNAME`](CNAME)).
 
@@ -66,7 +66,7 @@ Then visit `http://localhost:8000`.
 ├── *.html                   # Experience, education, achievements, volunteering, blogs, contact
 ├── style.css                # Main styles
 ├── timeline.css             # Timeline styles
-├── scroll_progress_timeline.css
+├── pages.css, pages.js, page_object.js   # shared design of the inner pages
 ├── script.js                # Main interactions
 ├── components.js            # Shared page components
 ├── particles.js / parallax.js / utils.js
