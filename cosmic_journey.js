@@ -426,11 +426,14 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
 
     // ---------------------------------------------------------------- path geometry
     const SAMPLES = 900, TRAIL = 40;
-    const route = (() => {
-        const len = svgPath.getTotalLength(), out = [];
-        for (let i = 0; i <= SAMPLES; i++) { const p = svgPath.getPointAtLength(len * i / SAMPLES); out.push([p.x / 1000, p.y / 2100]); }
+    // Phones use their own path down the left side; sample whichever one the layout is showing
+    const phone = window.matchMedia('(max-width: 768px)');
+    const phonePath = roadmap.querySelector('.mobile-path #cosmic-path-mobile') || svgPath;
+    function sample(path) {
+        const len = path.getTotalLength(), width = path.ownerSVGElement.viewBox.baseVal.width, out = [];
+        for (let i = 0; i <= SAMPLES; i++) { const p = path.getPointAtLength(len * i / SAMPLES); out.push([p.x / width, p.y / 2100]); }
         return out;
-    })();
+    }
     let pts = [], pathLen = 1;
     function strip(count, usage) {
         const vao = gl.createVertexArray(), buf = gl.createBuffer(), data = new Float32Array(count * 2 * 7);
@@ -522,7 +525,9 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
         }
         const top = Math.max(0, Math.min(secH - H, -sec.top - (H - seenHeight) / 2));
         const k = box.width / container.clientWidth; // CSS scale of the phone and tablet layouts
-        view = { sec, box, top, secH, k, ox: box.left, oy: box.top - sec.top - top, scroll: -sec.top, art: k < 0.5 ? 1.55 : 1 };
+        const small = phone.matches; // phone black holes and ship are drawn smaller so they stay clear of the names
+        const art = k < 0.5 ? 1.55 : 1;
+        view = { sec, box, top, secH, k, ox: box.left, oy: box.top - sec.top - top, scroll: -sec.top, art, holeArt: small ? 0.6 : art, shipArt: small ? 0.72 : art };
         const key = `${box.width.toFixed(1)}x${box.height.toFixed(1)}`;
         if (key !== laidOut) {
             laidOut = key;
@@ -531,19 +536,22 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
         return true;
     }
     function layoutPath() {
-        const { box, k, art } = view;
-        pts = route.map(([x, y]) => [x * box.width, y * box.height, 0, 1]);
+        const { box, k } = view;
+        const path = phone.matches ? phonePath : svgPath;
+        const span = path.ownerSVGElement.getBoundingClientRect().width;
+        const holeArt = view.holeArt;
+        pts = sample(path).map(([x, y]) => [x * span, y * box.height, 0, 1]);
         for (let i = 1; i < pts.length; i++) pts[i][2] = pts[i - 1][2] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
         pathLen = pts[pts.length - 1][2];
         pts.forEach((p) => {
             // fade out before the black holes' shadows
-            const end = (Math.min(p[2], pathLen - p[2]) - 44 * k * art) / (34 * k * art);
+            const end = (Math.min(p[2], pathLen - p[2]) - 44 * k * holeArt) / (34 * k * holeArt);
             p[3] = Math.max(0, Math.min(1, end)); });
         pathStrip.write(pts);
         nodes.forEach((n) => {
-            n.x = parseFloat(n.el.style.left) / 100 * box.width;
-            n.y = parseFloat(n.el.style.top) / 100 * box.height;
-            n.r = n.el.querySelector('.planet').offsetWidth / 2 * k * art;
+            n.x = n.el.offsetLeft * k;
+            n.y = n.el.offsetTop * k;
+            n.r = n.el.querySelector('.planet').offsetWidth / 2 * k * view.art;
             let best = 1e9;
             pts.forEach((p) => { const d = Math.hypot(p[0] - n.x, p[1] - n.y); if (d < best) { best = d; n.s = p[2]; } });
         });
@@ -581,7 +589,7 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
         gl.drawArrays(gl.TRIANGLES, 0, 3);
 
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        const holeUnit = 13 * unit;
+        const holeUnit = 13 * k * view.holeArt;
         for (const h of holes) {
             if (!visible(h.y + oy, holeUnit * 14)) continue;
             use('hole', { ...sky, uTilt: h.tilt, uRoll: h.roll, uSpin: h.spin });
@@ -596,17 +604,17 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
         // ship state for this frame
         const phase = (time % LOOP) / LOOP, s = phase * pathLen;
         const grow = smooth(0, 0.03, phase) * (1 - smooth(0.972, 1, phase));
-        const pos = at(s), ahead = at(s + 3), behind = at(s - 3), shipSize = 34 * unit * (0.15 + 0.85 * grow);
+        const pos = at(s), ahead = at(s + 3), behind = at(s - 3), shipUnit = k * view.shipArt, shipSize = 34 * shipUnit * (0.15 + 0.85 * grow);
         const heading = Math.atan2(ahead[1] - behind[1], ahead[0] - behind[0]);
-        const shipSeen = !still && visible(pos[1] + oy, 320 * unit);
+        const shipSeen = !still && visible(pos[1] + oy, 320 * shipUnit);
         if (shipSeen) {
-            const list = [], span = 190 * unit;
+            const list = [], span = 190 * shipUnit;
             for (let i = 0; i < TRAIL; i++) {
                 const a = i / (TRAIL - 1), q = at(Math.max(0, s - span * (1 - a) - shipSize * 0.6));
                 list.push([q[0], q[1], a, 1, 0.25 + 0.75 * a]);
             }
             trailStrip.write(list);
-            use('trail', { uRes: res, uO: [ox, oy], uW: 15 * unit, uTime: time, uAlpha: grow });
+            use('trail', { uRes: res, uO: [ox, oy], uW: 15 * shipUnit, uTime: time, uAlpha: grow });
             gl.bindVertexArray(trailStrip.vao);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, trailStrip.count);
         }
@@ -695,6 +703,7 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
     }
 
     // ---------------------------------------------------------------- loop, quality control and lifecycle
+    const MIN_GAP = 15;
     let raf = 0, inView = false, ready = false, dead = false, clock = 3, last = 0, slow = 0, frames = 0;
     function announce(on) {
         host.classList.toggle('cosmic-on', on);
@@ -724,6 +733,8 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
     function frame(now) {
         raf = 0;
         if (dead || !inView || document.hidden) return;
+        // 60 frames a second is enough; skipping the extra ones on 120 Hz screens halves the graphics work
+        if (last && now - last < MIN_GAP && !reduced.matches) { raf = requestAnimationFrame(frame); return; }
         const gap = now - last, dt = Math.min(0.05, gap / 1000);
         if (last && gap < 250 && !reduced.matches) tune(gap);
         last = now;

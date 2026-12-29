@@ -153,51 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Timeline Modal System
     initTimelineModal();
-    buildPhoneStepList();
 
     initSpaceshipAnimation();
     loadCosmicScene();
 });
-
-// Phones scale the timeline too far for its labels, so the same steps are also listed as readable text
-function buildPhoneStepList() {
-    const roadmap = document.getElementById('roadmap');
-    const nodes = document.querySelectorAll('.planet-node');
-    if (!roadmap || nodes.length === 0 || document.querySelector('.phone-step-list')) return;
-
-    const list = document.createElement('ol');
-    list.className = 'phone-step-list';
-    list.setAttribute('aria-label', 'Career timeline steps');
-
-    nodes.forEach(node => {
-        const item = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = node.getAttribute('href') || '#';
-
-        const step = document.createElement('span');
-        step.className = 'psl-step';
-        step.textContent = node.querySelector('.stage-label')?.textContent || '';
-
-        const title = document.createElement('span');
-        title.className = 'psl-title';
-        title.textContent = node.querySelector('h3')?.textContent || '';
-
-        const sub = document.createElement('span');
-        sub.className = 'psl-sub';
-        sub.textContent = node.querySelector('.planet-info p')?.textContent || '';
-
-        const date = document.createElement('span');
-        date.className = 'psl-date';
-        date.textContent = node.querySelector('.date-tag')?.textContent || '';
-
-        link.append(step, title, sub, date);
-
-        item.appendChild(link);
-        list.appendChild(item);
-    });
-
-    roadmap.after(list);
-}
 
 // Extracted Modal Logic
 function initTimelineModal() {
@@ -374,12 +333,13 @@ function initTimelineModal() {
         }
     });
 
-    // Planet labels are hidden on phones, so give each planet an accessible name from its own text
+    // Give each planet a short accessible name from its own label
     document.querySelectorAll('.planet-node').forEach(node => {
         const parts = [
             node.querySelector('.stage-label')?.textContent,
             node.querySelector('h3')?.textContent,
-            node.querySelector('.planet-info p')?.textContent
+            node.querySelector('.planet-info p')?.textContent,
+            node.querySelector('.date-tag')?.textContent
         ];
         node.setAttribute('aria-label', parts.filter(Boolean).join(', '));
     });
@@ -456,7 +416,10 @@ function initSpaceshipAnimation() {
         const container = roadmap.querySelector('.timeline-container');
         const containerWidth = container ? container.clientWidth : 1000;
         const containerHeight = container ? container.clientHeight : 2100;
-        return { x: (pt.x / 1000) * containerWidth, y: (pt.y / 2100) * containerHeight, angle };
+        // The phone path is drawn in its own narrow box down the left side
+        const svg = activePath.ownerSVGElement;
+        const boxWidth = svg === path.ownerSVGElement ? containerWidth : parseFloat(getComputedStyle(svg).width);
+        return { x: (pt.x / svg.viewBox.baseVal.width) * boxWidth, y: (pt.y / 2100) * containerHeight, angle };
     }
 
     function updatePosition(elapsed, path) {
