@@ -546,26 +546,13 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
             n.r = n.el.querySelector('.planet').offsetWidth / 2 * k * art;
             let best = 1e9;
             pts.forEach((p) => { const d = Math.hypot(p[0] - n.x, p[1] - n.y); if (d < best) { best = d; n.s = p[2]; } });
-            const fx = n.x / box.width;
-            n.dir = fx > 0.8 ? [1, 0] : fx < 0.2 ? [-1, 0] : [0, -1]; // the side with no label
         });
-        nodes[nodes.length - 2].dir = [-1, 0];
         holes.forEach((h) => { h.x = h.el.offsetLeft * k; h.y = h.el.offsetTop * k; });
     }
     function at(s) {
         const f = Math.max(0, Math.min(1, s / pathLen)) * SAMPLES, i = Math.min(SAMPLES - 1, f | 0), t = f - i;
         return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t];
     }
-    // Ship position: along the path, swinging around each world on the side away from its label
-    function shipAt(s) {
-        const p = at(s);
-        for (const n of nodes) {
-            const sg = n.r * 1.15 + 20 * view.k * view.art, d = (s - n.s) / sg;
-            if (Math.abs(d) < 3.2) { const g = Math.exp(-d * d / 2) * (n.r + 34 * view.k * view.art); p[0] += n.dir[0] * g; p[1] += n.dir[1] * g; }
-        }
-        return p;
-    }
-
     // ---------------------------------------------------------------- drawing
     const LOOP = 34; // seconds for the ship to fly the whole route
     const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -609,13 +596,13 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
         // ship state for this frame
         const phase = (time % LOOP) / LOOP, s = phase * pathLen;
         const grow = smooth(0, 0.03, phase) * (1 - smooth(0.972, 1, phase));
-        const pos = shipAt(s), ahead = shipAt(s + 3), behind = shipAt(s - 3), shipSize = 34 * unit * (0.15 + 0.85 * grow);
+        const pos = at(s), ahead = at(s + 3), behind = at(s - 3), shipSize = 34 * unit * (0.15 + 0.85 * grow);
         const heading = Math.atan2(ahead[1] - behind[1], ahead[0] - behind[0]);
         const shipSeen = !still && visible(pos[1] + oy, 320 * unit);
         if (shipSeen) {
             const list = [], span = 190 * unit;
             for (let i = 0; i < TRAIL; i++) {
-                const a = i / (TRAIL - 1), q = shipAt(Math.max(0, s - span * (1 - a) - shipSize * 0.6));
+                const a = i / (TRAIL - 1), q = at(Math.max(0, s - span * (1 - a) - shipSize * 0.6));
                 list.push([q[0], q[1], a, 1, 0.25 + 0.75 * a]);
             }
             trailStrip.write(list);
