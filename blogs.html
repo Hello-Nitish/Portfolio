@@ -15,6 +15,7 @@
         content="Read blogs and insights from Nitish Kumar P on Business Strategy, AI, and Data Science.">
     <meta property="og:image" content="https://nitishkumar.online/assets/nitish_pic.webp">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,13 +41,10 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 
-<body>
+<body class="pg">
     <a href="#main" class="skip-link">Skip to main content</a>
     <!-- Scroll Progress Bar -->
     <div id="scroll-progress"></div>
-
-    <!-- Interactive Background -->
-    <canvas id="bg-canvas"></canvas>
 
     <!-- Brand Logo -->
     <a href="index.html" class="brand-logo">NK.</a>
@@ -56,264 +54,129 @@
 
     <main id="main">
 
-    <!-- Blogs Section -->
-    <section class="container reveal" style="margin-top: 4rem;">
-        <h1 class="section-title typewriter">Insights & Blogs</h1>
-        <div class="blog-grid stagger-animate">
-            <!-- 1. Google Swag (Oct 2023) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/gdsc_swag.webp" alt="Google Cloud Study Jams" class="card-img" width="400"
-                        height="225" loading="lazy" decoding="async" style="object-position: top;">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Oct 2023</span>
-                    <h3 class="blog-title">I am thrilled to share that I have received some amazing Google swag
-                        (T-shirt, Flask, and Stickers!) from the Google Developer Student Club (GDSC) - Easwari Campus
-                    </h3>
-                    <a href="https://srmeaswari.ac.in/tier-ii-level-in-google-cloud-study-jams/" target="_blank" rel="noopener noreferrer"
-                        class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
+    <div class="pg-sky" aria-hidden="true"></div>
 
-            <!-- 2. Smart Vegetation (Sep 4, 2023) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/naan_mudhalvan_project.webp" alt="Smart Vegetation Management" class="card-img"
-                        width="400" height="225" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Sep 4, 2023</span>
-                    <h3 class="blog-title">Smart Vegetation Management: Leveraging Satellite Imagery and Machine
-                        Learning</h3>
-                    <a href="https://srmeaswari.ac.in/smart-vegetation-management-leveraging-satellite-imagery-and-machine-learning/"
-                        target="_blank" rel="noopener noreferrer" class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 3. Symposium Resurgam (Mar 16, 2023) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/resurgam.webp" alt="Symposium Resurgam 2023" class="card-img" width="400"
-                        height="225" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Mar 16, 2023</span>
-                    <h3 class="blog-title">Winner of the Paper Presentation at Symposium Resurgam 2023 organized by
-                        Department of Electrical & Electronics Engineering</h3>
-                    <a href="https://srmeaswari.ac.in/idea-innovation-2023/" target="_blank" rel="noopener noreferrer" class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 4. Idea Innovation (Mar 15, 2023) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/ic_acm.webp" alt="Idea Innovation 2023" class="card-img" width="400" height="225"
-                        loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Mar 15, 2023</span>
-                    <h3 class="blog-title">Idea Innovation 2023 - Event Conducted by Panimalar College</h3>
-                    <a href="https://srmeaswari.ac.in/idea-innovation-2023/" target="_blank" rel="noopener noreferrer" class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 5. Datronix 2k23 (Feb 2023) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/datronix_2k23.webp" alt="Datronix 2k23" class="card-img" width="400" height="225"
-                        loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Feb 2023</span>
-                    <h3 class="blog-title">Served as PRO for Datronix 2k23, leading national outreach and unified brand
-                        promotional campaigns.</h3>
-                    <a href="https://srmeaswari.ac.in/19993-2/" target="_blank" rel="noopener noreferrer" class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 6. ICT Academy (Feb 2023) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/ict_academy.webp" alt="ICT Academy Certification" class="card-img" width="400"
-                        height="225" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Feb 2023</span>
-                    <h3 class="blog-title">Certified by ICT Academy in lateral thinking, root cause analysis, and
-                        strategic decision-making skills.</h3>
-                    <a href="https://srmeaswari.ac.in/students-certification-program/" target="_blank" rel="noopener noreferrer"
-                        class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 7. Ethical Hacking (Feb 2023) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/ethical_hacking_workshop.webp" alt="Ethical Hacking Workshop" class="card-img"
-                        width="400" height="225" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Feb 2023</span>
-                    <h3 class="blog-title">Orchestrated National-Level virtual workshop on Ethical Hacking, Web, and
-                        Mobile Development with industry experts.</h3>
-                    <a href="https://srmeaswari.ac.in/national-level-one-week-technological-training/" target="_blank" rel="noopener noreferrer"
-                        class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 8. Agile Network India (Nov 2022) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/agile_network_india.webp" alt="Agile Network India" class="card-img" width="400"
-                        height="225" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Nov 2022</span>
-                    <h3 class="blog-title">Served as Event Manager for Agile Network India's Campus Connect Series,
-                        evangelizing Agile practices within the student community.</h3>
-                    <a href="https://srmeaswari.ac.in/agile-network-india/" target="_blank" rel="noopener noreferrer" class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 9. Gaming Extravaganza (Apr 2022) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/gaming_extravaganza.webp" alt="Gaming Extravaganza" class="card-img" width="400"
-                        height="225" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Apr 2022</span>
-                    <h3 class="blog-title">Spearheaded National-Level virtual event "Gaming Extravaganza," directing
-                        operations and volunteers for seamless execution.</h3>
-                    <a href="https://srmeaswari.ac.in/gaming-extravaganza/" target="_blank" rel="noopener noreferrer" class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 10. Techie Conclave 2021 (Sep 2021) -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/techie_conclave_2021.webp" alt="Techie Conclave 2021" class="card-img" width="400"
-                        height="225" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">Sep 2021</span>
-                    <h3 class="blog-title">Organized Techie Conclave 2021 technical summit, connecting students with
-                        diverse cross-domain industry leaders.</h3>
-                    <a href="https://srmeaswari.ac.in/techie-conclave-2021-2/" target="_blank" rel="noopener noreferrer" class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
-
-            <!-- 11. Game-A-Thon 2022 -->
-            <div class="glass-card project-card">
-                <div class="card-img-container">
-                    <img src="assets/gamethon_2022.webp" alt="Game-A-Thon 2022" class="card-img" width="400"
-                        height="225" loading="lazy" decoding="async">
-                </div>
-                <div class="project-content">
-                    <span class="blog-date">2022</span>
-                    <h3 class="blog-title">Facilitated operations for Game-A-Thon 2022, coordinating a successful online
-                        competition for students on behalf of Easwari Engineering College.</h3>
-                    <a href="https://srmeaswari.ac.in/game-a-thon-2022/" target="_blank" rel="noopener noreferrer" class="visit-link-btn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        Visit Website
-                    </a>
-                </div>
-            </div>
+    <header class="pg-wrap pg-head">
+        <div class="pg-object" data-object="book" aria-hidden="true">
+            <img src="assets/page/book.webp" alt="" width="560" height="560" fetchpriority="high" decoding="async">
         </div>
+        <h1>Insights &amp; Blogs</h1>
+        <p class="pg-intro">Events, workshops and projects, 2021 to 2023.</p>
+    </header>
+
+    <section class="pg-wrap" aria-labelledby="posts-2023">
+        <h2 class="pg-h2" id="posts-2023">2023</h2>
+        <ul class="pg-posts">
+            <li class="pg-card pg-post is-wide">
+                <div class="pg-post-photo"><img src="assets/gdsc_swag.webp" alt="Google Cloud Study Jams" style="object-position: 50% 68%" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Oct 2023</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/tier-ii-level-in-google-cloud-study-jams/" target="_blank" rel="noopener noreferrer">I am thrilled to share that I have received some amazing Google swag (T-shirt, Flask, and Stickers!) from the Google Developer Student Club (GDSC) - Easwari Campus</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/naan_mudhalvan_project.webp" alt="Smart Vegetation Management" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Sep 4, 2023</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/smart-vegetation-management-leveraging-satellite-imagery-and-machine-learning/" target="_blank" rel="noopener noreferrer">Smart Vegetation Management: Leveraging Satellite Imagery and Machine Learning</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/resurgam.webp" alt="Symposium Resurgam 2023" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Mar 16, 2023</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/idea-innovation-2023/" target="_blank" rel="noopener noreferrer">Winner of the Paper Presentation at Symposium Resurgam 2023 organized by Department of Electrical &amp; Electronics Engineering</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+            <li class="pg-card pg-post is-wide">
+                <div class="pg-post-photo"><img src="assets/ic_acm.webp" alt="Idea Innovation 2023" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Mar 15, 2023</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/idea-innovation-2023/" target="_blank" rel="noopener noreferrer">Idea Innovation 2023 - Event Conducted by Panimalar College</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/datronix_2k23.webp" alt="Datronix 2k23" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Feb 2023</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/19993-2/" target="_blank" rel="noopener noreferrer">Served as PRO for Datronix 2k23, leading national outreach and unified brand promotional campaigns.</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/ict_academy.webp" alt="ICT Academy Certification" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Feb 2023</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/students-certification-program/" target="_blank" rel="noopener noreferrer">Certified by ICT Academy in lateral thinking, root cause analysis, and strategic decision-making skills.</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/ethical_hacking_workshop.webp" alt="Ethical Hacking Workshop" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Feb 2023</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/national-level-one-week-technological-training/" target="_blank" rel="noopener noreferrer">Orchestrated National-Level virtual workshop on Ethical Hacking, Web, and Mobile Development with industry experts.</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <section class="pg-wrap" aria-labelledby="posts-2022">
+        <h2 class="pg-h2" id="posts-2022">2022</h2>
+        <ul class="pg-posts">
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/agile_network_india.webp" alt="Agile Network India" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Nov 2022</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/agile-network-india/" target="_blank" rel="noopener noreferrer">Served as Event Manager for Agile Network India's Campus Connect Series, evangelizing Agile practices within the student community.</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/gaming_extravaganza.webp" alt="Gaming Extravaganza" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Apr 2022</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/gaming-extravaganza/" target="_blank" rel="noopener noreferrer">Spearheaded National-Level virtual event "Gaming Extravaganza," directing operations and volunteers for seamless execution.</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/gamethon_2022.webp" alt="Game-A-Thon 2022" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">2022</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/game-a-thon-2022/" target="_blank" rel="noopener noreferrer">Facilitated operations for Game-A-Thon 2022, coordinating a successful online competition for students on behalf of Easwari Engineering College.</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <section class="pg-wrap" aria-labelledby="posts-2021">
+        <h2 class="pg-h2" id="posts-2021">2021</h2>
+        <ul class="pg-posts">
+            <li class="pg-card pg-post">
+                <div class="pg-post-photo"><img src="assets/techie_conclave_2021.webp" alt="Techie Conclave 2021" width="400" height="225" loading="lazy" decoding="async"></div>
+                <div class="pg-post-text">
+                    <p class="pg-place">Sep 2021</p>
+                    <h3 class="pg-title"><a href="https://srmeaswari.ac.in/techie-conclave-2021-2/" target="_blank" rel="noopener noreferrer">Organized Techie Conclave 2021 technical summit, connecting students with diverse cross-domain industry leaders.</a></h3>
+                    <span class="pg-visit" aria-hidden="true">Visit Website <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                </div>
+            </li>
+        </ul>
     </section>
 
     </main>
 
     <script src="utils.js" defer></script>
     <script src="components.js" defer></script>
-    <script src="particles.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="pages.js" defer></script>
+    <script src="page_object.js" defer></script>
 </body>
 
 </html>

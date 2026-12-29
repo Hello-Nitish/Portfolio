@@ -38,7 +38,7 @@
     // Print every role in full, then put things back
     let closed = [];
     window.addEventListener('beforeprint', () => {
-        closed = [...document.querySelectorAll('.pg-details:not([open])')];
+        closed = [...document.querySelectorAll('details:not([open])')];
         closed.forEach((d) => { d.open = true; });
     });
     window.addEventListener('afterprint', () => { closed.forEach((d) => { d.open = false; }); });
