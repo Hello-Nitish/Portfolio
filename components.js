@@ -273,7 +273,7 @@ class NavigationComponent {
 
         const btnHTML = `
             <button id="floating-search-btn" class="floating-search-btn js-search-trigger" aria-label="Search portfolio (Ctrl+K)">
-                🔍
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.9-4.9"/></svg>
             </button>
         `;
         document.body.insertAdjacentHTML('beforeend', btnHTML);
