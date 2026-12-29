@@ -32,6 +32,8 @@
     width: 100%;
     height: 100%;
     /* Ensure SVG fills the entire path container */
+    overflow: visible;
+    /* The path starts and ends at the black holes, just outside the container */
 }
 
 .path-line {
@@ -178,12 +180,12 @@
 
 /* Each black hole sits just beyond its end planet (above the first, below the last) so the planet never hides it */
 .wormhole.start {
-    top: -30px;
+    top: -3.1%;
     left: 10%;
 }
 
 .wormhole.end {
-    top: calc(100% + 6px);
+    top: 103.24%;
     left: 90%;
 }
 
@@ -225,9 +227,9 @@
 
 /* Planet Sphere (High Fidelity) */
 .planet {
-    width: 45px;
+    width: 64px;
     /* Balanced Standard */
-    height: 45px;
+    height: 64px;
     border-radius: 50%;
     position: relative;
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
@@ -396,29 +398,88 @@
 
 /* Specific size adjustments */
 .planet.type-planet.large {
-    width: 55px;
-    height: 55px;
+    width: 86px;
+    height: 86px;
 }
 
 .planet.type-moon.large {
-    width: 48px;
-    height: 48px;
+    width: 70px;
+    height: 70px;
+}
+
+.planet.type-planet.small {
+    width: 54px;
+    height: 54px;
 }
 
 /* Moons shouldn't be huge */
 .planet.type-moon.small {
-    width: 35px;
-    height: 35px;
+    width: 50px;
+    height: 50px;
 }
 
 .planet.type-dwarf {
-    width: 38px;
-    height: 38px;
+    width: 54px;
+    height: 54px;
 }
 
 .planet.type-satellite {
-    width: 28px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
+}
+
+/* Solar panels reach past the satellite's own box */
+.type-satellite + .info-right {
+    margin-left: 2rem;
+}
+
+.type-satellite + .info-right::before {
+    display: none;
+}
+
+.info-left.info-low::before {
+    top: 12%;
+}
+
+/* --- WebGL scene (cosmic_journey.js) ---
+   Drawn behind the real labels and links. The CSS planets, path, ship and black holes
+   stay in place as the fallback and are only hidden while the scene is running. */
+.cosmic-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+}
+
+.cosmic-host {
+    position: relative;
+}
+
+.cosmic-host > :not(.cosmic-canvas) {
+    position: relative;
+    z-index: 1;
+}
+
+.cosmic-on > .cosmic-canvas {
+    opacity: 1;
+}
+
+.cosmic-on .timeline-path,
+.cosmic-on .wormhole {
+    visibility: hidden;
+}
+
+.cosmic-on .planet-node .planet {
+    background: none;
+    box-shadow: none;
+}
+
+.cosmic-on .planet-node .planet::before,
+.cosmic-on .planet-node .planet::after {
+    display: none;
 }
 
 /* Hover Effects */
@@ -467,6 +528,19 @@
     margin-right: 0.8rem;
 }
 
+/* Planets in the middle of a sweep: the path crosses sideways, so the label sits underneath */
+.info-below {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+/* Last planet: the path arrives from the upper left, so the label hangs lower */
+.info-left.info-low {
+    transform: translateY(-12%);
+}
+
 /* Connectors */
 .info-right::before,
 .info-left::before {
@@ -500,6 +574,14 @@
 
 .planet-node:hover .info-left {
     transform: translateY(-50%) translateX(-3px);
+}
+
+.planet-node:hover .info-below {
+    transform: translateX(-50%) translateY(3px);
+}
+
+.planet-node:hover .info-left.info-low {
+    transform: translateY(-12%) translateX(-3px);
 }
 
 /* Typography - Simplified */
@@ -626,11 +708,6 @@
     .planet-info h3 {
         font-size: 0.9rem;
     }
-
-    /* Container is 1500px tall here, so the last planet sits closer to the bottom edge: push the end hole clear of it */
-    .wormhole.end {
-        top: calc(100% + 20px);
-    }
 }
 
 /* --- Mobile Optimization & Compatibility --- */
@@ -638,11 +715,10 @@
     #roadmap {
         padding: 2rem 0 0;
         /* FIXED: Calculate exact height based on scaled container */
-        /* 2100px × 0.33 = 693px, add small buffer */
-        min-height: 754px;
-        height: 754px;
-        overflow: visible;
-        overflow-x: hidden;
+        /* 2100px × 0.33 = 693px, plus room for the end black hole below the last planet */
+        min-height: 792px;
+        height: 792px;
+        overflow: hidden;
         position: relative;
         display: flex;
         justify-content: center;
@@ -919,8 +995,8 @@
 }
 @media (max-width: 360px) {
     #roadmap {
-        min-height: 668px;
-        height: 668px;
+        min-height: 704px;
+        height: 704px;
     }
     .timeline-container {
         transform: scale(0.29);
@@ -931,6 +1007,10 @@
 
 /* --- Print: the cosmic journey becomes a plain step list (Phase 3) --- */
 @media print {
+    .cosmic-canvas {
+        display: none !important;
+    }
+
     .phone-step-list {
         display: none !important;
     }
