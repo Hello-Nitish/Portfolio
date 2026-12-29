@@ -154,6 +154,8 @@ function animate() {
 
     animationId = reduceMotion ? null : requestAnimationFrame(animate);
 
+    if (window.cosmicCovers) return; // hidden behind the timeline scene
+
     // Fill with background color instead of clear for better performance
     ctx.fillStyle = '#02040a';
     ctx.fillRect(0, 0, canvas.width, canvas.height);

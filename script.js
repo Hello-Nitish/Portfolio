@@ -156,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     buildPhoneStepList();
 
     initSpaceshipAnimation();
+    loadCosmicScene();
 });
 
 // Phones scale the timeline too far for its labels, so the same steps are also listed as readable text
@@ -395,6 +396,20 @@ function initTimelineModal() {
     });
 }
 
+// Fetch the WebGL timeline scene only when the section is about a screen away
+function loadCosmicScene() {
+    const roadmap = document.getElementById('roadmap');
+    if (!roadmap || !window.WebGL2RenderingContext) return;
+    const observer = new IntersectionObserver((entries) => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        const scene = document.createElement('script');
+        scene.src = 'cosmic_journey.js';
+        document.body.appendChild(scene);
+    }, { rootMargin: '900px 0px' });
+    observer.observe(roadmap);
+}
+
 // Extracted Spaceship Trajectory Logic with Tangent Banking & Wormhole Warp
 function initSpaceshipAnimation() {
     const roadmap = document.getElementById('roadmap');
@@ -409,6 +424,7 @@ function initSpaceshipAnimation() {
     }
 
     let animationFrameId = null;
+    let sceneActive = false; // the WebGL scene draws its own ship
     const EMERGE_MS = 1400;  // slingshot out of the start black hole
     const ORBIT_MS = 24000;  // smooth orbital traversal along the path
     const DIVE_MS = 1400;    // fall into the end black hole
@@ -486,7 +502,7 @@ function initSpaceshipAnimation() {
     // Lazy execution: activate only when roadmap is in viewport range
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting && !sceneActive) {
                 if (!animationFrameId) {
                     startTime = null;
                     animationFrameId = requestAnimationFrame(animate);
@@ -501,6 +517,12 @@ function initSpaceshipAnimation() {
     }, { threshold: 0.02, rootMargin: '150px 0px 150px 0px' });
 
     observer.observe(roadmap);
+
+    roadmap.addEventListener('cosmic', (e) => {
+        sceneActive = e.detail;
+        observer.unobserve(roadmap);
+        observer.observe(roadmap);
+    });
 }
 
 // --- Left-Aligned Scroll Progress Timeline ---
