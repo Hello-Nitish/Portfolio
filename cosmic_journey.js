@@ -4,7 +4,7 @@
  * No dependencies. script.js loads this file only when the section is close to the viewport.
  * If WebGL2 is missing, too slow or the context is lost, the CSS version of the timeline shows instead.
  *
- * Frame: space -> black holes -> energy path -> trail -> planets/satellites -> ship -> bloom -> grade
+ * Frame: space -> black holes -> path -> trail -> planets/satellites -> ship -> grade
  */
 (() => {
     const roadmap = document.getElementById('roadmap');
@@ -118,29 +118,22 @@ void main(){
  if(!cap){vec2 dv=mat2(cr,sr,-sr,cr)*normalize(vel).xy; vec2 q=vPx+vec2(dv.x,-dv.y)*140.*edge; bg=space(q+vec2(0.,uTop));}
  // photon ring: light that orbits before escaping piles up at the edge of the shadow
  float pr=exp(-pow((R-2.66)/.075,2.)); col+=tr*vec3(1.,.86,.66)*pr*1.5;
- col+=vec3(1.,.55,.24)*.045*exp(-max(R-2.6,0.)*.55)*smoothstep(2.5,2.8,R);
+ 
  o=vec4((col+bg*tr)*edge,edge);}`;
 
     const STRIP_VS = HEAD + `layout(location=0) in vec4 aP;layout(location=1) in vec3 aQ;
 uniform vec2 uRes,uO;uniform float uW;out vec3 q;out float vy;
 void main(){vec2 p=aP.xy+uO+aP.zw*aQ.x*uW;q=aQ;vy=aP.y;gl_Position=vec4(p.x/uRes.x*2.-1.,1.-p.y/uRes.y*2.,0.,1.);}`;
-    // Energy path: lit and flowing up to the reader's position, a faint dashed route after it
-    const PATH_FS = HEAD + NOISE + `in vec3 q;in float vy;uniform float uW,uLit,uTime,uK;out vec4 o;
+    // Path: a clean solid line up to the reader's position, dashed after it
+    const PATH_FS = HEAD + `in vec3 q;in float vy;uniform float uW,uLit,uK;out vec4 o;
 void main(){float d=q.x*uW/uK,s=q.y/uK,a=abs(d),w=1.-q.x*q.x;
- float lit=smoothstep(uLit+14.,uLit-14.,vy),hd=exp(-abs(vy-uLit)/26.);
- float n1=ns(vec3(s*.022-uTime*.9,1.,uTime*.25))-.5,n2=ns(vec3(s*.03-uTime*1.4,7.,uTime*.2))-.5;
- float st1=exp(-pow((d-n1*17.)*1.05,2.)),st2=exp(-pow((d-n2*22.)*1.2,2.));
- float core=exp(-d*d/1.7),glow=exp(-a/5.5);
- float pulse=pow(.5+.5*sin(s*.021-uTime*2.6),14.);
- vec3 on=vec3(.42,.68,1.)*core*(.75+1.9*pulse)+vec3(.03,.16,.75)*glow*(.32+.45*pulse)+vec3(.10,.42,1.)*st1*.45+vec3(.34,.22,1.)*st2*.38;
+ float lit=smoothstep(uLit+14.,uLit-14.,vy),aa=fwidth(d);
+ float line=smoothstep(1.5+aa,1.5-aa,a),thin=smoothstep(.9+aa,.9-aa,a);
  float dash=smoothstep(.25,.35,abs(fract(s/18.)-.5));
- vec3 off=vec3(.12,.3,.75)*exp(-d*d/1.1)*dash*.5+vec3(.02,.07,.24)*glow*.35;
- vec3 c=mix(off,on,lit)+vec3(.6,.8,1.)*hd*(core*2.+glow*.7)*step(uLit,9e4);
+ vec3 c=mix(vec3(.10,.15,.25)*thin*dash,vec3(.30,.42,.62)*line,lit);
  o=vec4(c*w*q.z,0.);}`;
-    const TRAIL_FS = HEAD + NOISE + `in vec3 q;in float vy;uniform float uTime,uAlpha;out vec4 o;
-void main(){float a=q.y,x=q.x; float n=ns(vec3(x*3.,a*9.+uTime*9.,uTime*2.));
- float core=exp(-x*x*26./(a+.12)),gl=exp(-x*x*5.)*(1.-abs(x));
- o=vec4((vec3(.85,.94,1.)*core*2.6*a+vec3(.08,.34,1.)*gl*a*1.5*(.55+.9*n))*a*uAlpha,0.);}`;
+    const TRAIL_FS = HEAD + `in vec3 q;in float vy;uniform float uAlpha;out vec4 o;
+void main(){float a=q.y;o=vec4(vec3(.5,.62,.8)*smoothstep(.16*a+.05,.05*a,abs(q.x))*a*a*uAlpha,0.);}`;
 
     // Planets: ray-cast spheres with procedural height, bump lighting, clouds and scattering at the limb
     // One program per surface type, and loop bounds passed as a uniform: both keep Direct3D compile times short
@@ -209,19 +202,16 @@ void main(){
   col*=mix(vec3(1.),vec3(1.25,.82,.6),exp(-pow(raw*7.-.6,2.))*uF.z*float(TYPE==0));
   vec3 ec=TYPE==0?vec3(1.,.66,.28):vec3(1.,.24,.04);
   col+=ec*emi*(TYPE==0?smoothstep(.08,-.18,raw)*2.2:1.1+.5*sin(uTime*1.3+P.x*6.));
-  float rim=pow(1.-z,3.2); col+=uAtm*rim*(smoothstep(-.35,.6,raw)*1.15+.03)*(1.+uHover*.8);
+  float rim=pow(1.-z,3.2); col+=uAtm*rim*smoothstep(-.1,.7,raw)*.28*(1.+uHover*.8);
   al=smoothstep(1.+fw,1.-fw,r); col*=al;
  }
- float lit=smoothstep(-.7,.9,dot(v/max(r,.01),l2));
- float at=exp(-max(r-1.,0.)*7.5)*(1.-al); col+=uAtm*at*(lit*.34+.015)*(1.+uHover*1.1)*smoothstep(1.62,1.3,r);
  col=col*(1.-rg.a)+rg.rgb; al=al+rg.a*(1.-al);
  o=vec4(col,al);}`;
 
-    // Glow (mode 0), arrival shock ring (1), hover reticle (2)
+    // Arrival ring (mode 1) and hover reticle (mode 2)
     const FX_FS = HEAD + `in vec2 v;uniform int uMode;uniform float uA,uTime;uniform vec3 uCol;out vec4 o;
 void main(){float r=length(v),g=0.;
- if(uMode==0)g=exp(-r*r*7.)*.8+exp(-r*r*70.)*2.;
- else if(uMode==1){float R=.3+.65*(1.-pow(1.-uA,3.));g=exp(-pow((r-R)*60.,2.))*pow(1.-uA,2.)*.55+exp(-r*3.)*pow(1.-uA,4.)*.6;}
+ if(uMode==1){float R=.3+.65*(1.-pow(1.-uA,3.));g=exp(-pow((r-R)*60.,2.))*pow(1.-uA,2.)*.3;}
  else{float a=atan(v.y,v.x)+uTime*.5;float s=smoothstep(.12,.2,abs(fract(a/1.5708)-.5));
   g=exp(-pow((r-.86)*70.,2.))*s*.95+exp(-pow((r-.94)*90.,2.))*.22;g*=uA;}
  o=vec4(uCol*g*smoothstep(1.,.93,r),0.);}`;
@@ -238,18 +228,11 @@ void main(){vec3 N=normalize(n),V=vec3(0,0,1),H=normalize(uL+V);float nl=max(dot
  vec3 col=c*(1.-m.x*.75)*(nl*2.3+.03)+f*env*1.5+f*pow(nh,60.)*5.*step(.001,nl)+vec3(.12,.3,.8)*fr*.55;
  col+=c*m.y*(.85+.15*sin(uTime*21.)); o=vec4(col*uAlpha,uAlpha);}`;
 
-    const DOWN_FS = HEAD + `in vec2 vUv;uniform sampler2D uT;uniform vec2 uPx;uniform float uFirst;out vec4 o;
-vec3 s(vec2 d){vec3 c=texture(uT,vUv+d*uPx).rgb;if(uFirst>.5){c=min(c,vec3(12.));float l=max(c.r,max(c.g,c.b));c*=smoothstep(.55,1.5,l);c/=1.+l*.12;}return c;}
-void main(){vec3 c=s(vec2(0))*.25+(s(vec2(1,1))+s(vec2(-1,1))+s(vec2(1,-1))+s(vec2(-1,-1)))*.125+(s(vec2(2,0))+s(vec2(-2,0))+s(vec2(0,2))+s(vec2(0,-2)))*.0625;o=vec4(c,1.);}`;
-    const UP_FS = HEAD + `in vec2 vUv;uniform sampler2D uT;uniform vec2 uPx;out vec4 o;
-void main(){vec3 c=texture(uT,vUv).rgb*4.;vec2 d=uPx;
- c+=(texture(uT,vUv+vec2(d.x,0)).rgb+texture(uT,vUv-vec2(d.x,0)).rgb+texture(uT,vUv+vec2(0,d.y)).rgb+texture(uT,vUv-vec2(0,d.y)).rgb)*2.;
- c+=texture(uT,vUv+d).rgb+texture(uT,vUv-d).rgb+texture(uT,vUv+vec2(d.x,-d.y)).rgb+texture(uT,vUv+vec2(-d.x,d.y)).rgb;o=vec4(c/16.*.85,1.);}`;
     // Final grade: filmic curve, split-tone, light grain, and a fade into the page above and below
-    const POST_FS = HEAD + `in vec2 vUv;uniform sampler2D uT,uBl;uniform vec2 uRes;uniform float uTop,uSec,uTime,uBloom;out vec4 o;
+    const POST_FS = HEAD + `in vec2 vUv;uniform sampler2D uT;uniform vec2 uRes;uniform float uTop,uSec,uTime;out vec4 o;
 vec3 aces(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
 float h(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92);
+void main(){vec3 c=texture(uT,vUv).rgb;c=aces(c*.92);
  float l=dot(c,vec3(.2126,.7152,.0722));c=mix(c*vec3(.96,.99,1.06),c*vec3(1.05,1.,.95),smoothstep(.05,.7,l));
  c=pow(max(c,0.),vec3(1./2.2));c+=(h(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.018;
  float y=(1.-vUv.y)*uRes.y+uTop;float a=smoothstep(0.,150.,y)*smoothstep(uSec,uSec-170.,y);
@@ -260,7 +243,7 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
     const sources = {
         nebula: [FULL_VS, NEB_FS], space: [FULL_VS, SPACE_FS], hole: [QUAD_VS, HOLE_FS], path: [STRIP_VS, PATH_FS],
         trail: [STRIP_VS, TRAIL_FS], planet0: [QUAD_VS, PLANET_FS(0)], planet1: [QUAD_VS, PLANET_FS(1)], planet2: [QUAD_VS, PLANET_FS(2)], fx: [QUAD_VS, FX_FS], mesh: [MESH_VS, MESH_FS],
-        down: [FULL_VS, DOWN_FS], up: [FULL_VS, UP_FS], post: [FULL_VS, POST_FS]
+        post: [FULL_VS, POST_FS]
     };
     for (const [name, pair] of Object.entries(sources)) {
         const p = gl.createProgram();
@@ -476,15 +459,14 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
     }
     function allocate() {
         if (targets) {
-            [targets.scene, ...targets.bloom].forEach((x) => { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); });
+            gl.deleteTexture(targets.scene.t); gl.deleteFramebuffer(targets.scene.f);
             targets.rb.forEach((x) => gl.deleteRenderbuffer(x));
             gl.deleteFramebuffer(targets.draw);
         }
         const q = TIERS[tier], ratio = Math.min(window.devicePixelRatio || 1, q.dpr);
         bw = canvas.width = Math.round(W * ratio);
         bh = canvas.height = Math.round(H * ratio);
-        const scene = texture(bw, bh, HDR), bloom = [];
-        for (let i = 1; i <= 5; i++) bloom.push(texture(Math.max(2, bw >> i), Math.max(2, bh >> i), HDR));
+        const scene = texture(bw, bh, HDR);
         const draw = gl.createFramebuffer(), color = gl.createRenderbuffer(), depth = gl.createRenderbuffer();
         const fmt = HDR ? gl.RGBA16F : gl.RGBA8;
         const samples = Math.min(q.msaa, gl.getInternalformatParameter(gl.RENDERBUFFER, fmt, gl.SAMPLES)[0] || 0);
@@ -496,7 +478,7 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
         gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT16, bw, bh);
         gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
         const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-        targets = { scene, bloom, draw, rb: [color, depth] };
+        targets = { scene, draw, rb: [color, depth] };
         return ok;
     }
     function bakeNebula() {
@@ -597,7 +579,7 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
         }
 
         const pk = Math.max(0.55, k);
-        use('path', { uRes: res, uO: [ox, oy], uW: 26 * pk, uK: pk, uTime: time, uLit: still ? 1e5 : focusY });
+        use('path', { uRes: res, uO: [ox, oy], uW: 6 * pk, uK: pk, uLit: still ? 1e5 : focusY });
         gl.bindVertexArray(pathStrip.vao);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, pathStrip.count);
 
@@ -614,7 +596,7 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
                 list.push([q[0], q[1], a, 1, 0.25 + 0.75 * a]);
             }
             trailStrip.write(list);
-            use('trail', { uRes: res, uO: [ox, oy], uW: 15 * shipUnit, uTime: time, uAlpha: grow });
+            use('trail', { uRes: res, uO: [ox, oy], uW: 15 * shipUnit, uAlpha: grow });
             gl.bindVertexArray(trailStrip.vao);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, trailStrip.count);
         }
@@ -629,8 +611,6 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
             if (!visible(y, n.r * 4)) continue;
             const r = n.r * (1 + 0.13 * n.hover), bob = still ? 0 : Math.sin(time * 0.7 + i * 1.9) * 2 * k;
             if (n.w.t === SAT) {
-                use('fx', { uRes: res, uMode: 0, uA: 1, uTime: time, uCol: [0.16, 0.085, 0.02] });
-                quad(x, y, r * 3.4, r * 3.4);
                 gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
                 use('mesh', { uRes: res, uL: LIGHT, uTime: 0 });
                 const rot = mul(rotZ(0.3 - n.w.v * 0.28), mul(rotX(0.42), rotY(0.5 * Math.sin(time * 0.28 + i) + 0.35)));
@@ -656,46 +636,24 @@ void main(){vec3 c=texture(uT,vUv).rgb+texture(uBl,vUv).rgb*uBloom;c=aces(c*.92)
         }
 
         if (shipSeen) {
-            const x = pos[0] + ox, y = pos[1] + oy, ex = x - Math.cos(heading) * shipSize * 0.7, ey = y - Math.sin(heading) * shipSize * 0.7;
+            const x = pos[0] + ox, y = pos[1] + oy;
             gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
             use('mesh', { uRes: res, uL: LIGHT, uTime: time });
             const frame = mul(rotZ(-heading), mul(rotY(-0.72), rotX(0.25)));
             drawMesh(shipCore, x, y, shipSize, frame, grow);
             drawMesh(shipRing, x, y, shipSize, mul(frame, rotX(time * 0.55)), grow);
             gl.disable(gl.DEPTH_TEST);
-            use('fx', { uRes: res, uMode: 0, uA: 1, uTime: time, uCol: [0.12 * grow, 0.36 * grow, 0.95 * grow] });
-            quad(ex, ey, shipSize * 1.15, shipSize * 1.15);
         }
 
-        // resolve, bloom, grade
+        // resolve and grade
         gl.disable(gl.BLEND);
         gl.bindFramebuffer(gl.READ_FRAMEBUFFER, targets.draw);
         gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, targets.scene.f);
         gl.blitFramebuffer(0, 0, bw, bh, 0, 0, bw, bh, gl.COLOR_BUFFER_BIT, gl.NEAREST);
-        let src = targets.scene;
-        use('down', { uT: 0 });
-        targets.bloom.forEach((b, i) => {
-            gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, b.w, b.h);
-            gl.bindTexture(gl.TEXTURE_2D, src.t);
-            set('uPx', [1 / src.w, 1 / src.h]); set('uFirst', i ? 0 : 1);
-            gl.drawArrays(gl.TRIANGLES, 0, 3);
-            src = b;
-        });
-        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-        use('up', { uT: 0 });
-        for (let i = targets.bloom.length - 2; i >= 0; i--) {
-            const b = targets.bloom[i], from = targets.bloom[i + 1];
-            gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, b.w, b.h);
-            gl.bindTexture(gl.TEXTURE_2D, from.t);
-            set('uPx', [1 / from.w, 1 / from.h]);
-            gl.drawArrays(gl.TRIANGLES, 0, 3);
-        }
-        gl.disable(gl.BLEND);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, bw, bh);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, targets.bloom[0].t);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, targets.scene.t);
-        use('post', { uT: 0, uBl: 1, uRes: res, uTop: top, uSec: secH, uTime: still ? 0 : time, uBloom: HDR ? 0.3 : 0.24 });
+        use('post', { uT: 0, uRes: res, uTop: top, uSec: secH, uTime: still ? 0 : time });
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         // the page-wide particle mesh can rest while this scene covers the whole viewport
         window.cosmicCovers = ready && view.sec.top < -150 && view.sec.top + secH > window.innerHeight + 170;
