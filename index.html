@@ -16,6 +16,7 @@
     <meta name="theme-color" content="#02040a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>@view-transition { navigation: auto; }</style>
     <title>Nitish Kumar P | Portfolio</title>
     <meta name="description"
         content="PGDM Candidate '27 at Great Lakes Institute of Management. Data scientist & AI/ML specialist bridging business strategy with advanced analytics. Experienced in management consulting, supply chain optimization, and building user-centric AI products.">
@@ -126,6 +127,8 @@
     }
     </script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Builds the menu before the first frame, so it holds still between pages -->
+    <script src="components.js" defer blocking="render"></script>
 </head>
 
 <body>
@@ -640,7 +643,6 @@
 
     <!-- Scripts -->
     <script src="utils.js" defer></script>
-    <script src="components.js" defer></script>
     <script src="particles.js" defer></script>
     <script src="parallax.js" defer></script>
     <script src="script.js" defer></script>

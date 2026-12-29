@@ -49,7 +49,19 @@ input, textarea, select {
     font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
 }
 
-button, a, [role="button"], .dock-item, .skill-pill, .contact-item, .brand-logo, .floating-search-btn {
+button,
+
+a,
+
+[role="button"],
+
+.dock-item,
+
+.skill-pill,
+
+.brand-logo,
+
+.floating-search-btn {
     touch-action: manipulation;
 }
 
@@ -78,7 +90,15 @@ button:active, a.visit-link-btn:active {
  h1, h2, h3, h4 { font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
  p, li, dd { max-width: 68ch; line-height: 1.7; }
  :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; border-radius: var(--radius-sm); box-shadow: 0 0 12px var(--accent-primary-glow); }
- a, button, [role="button"], .dock-item, .skill-pill, .tag, .search-result-item, .visit-link-btn, .form-link-btn, .contact-mini-box { transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
+ a,
+ button,
+ [role="button"],
+ .dock-item,
+ .skill-pill,
+ .tag,
+ .search-result-item,
+ .visit-link-btn,
+ .contact-mini-box { transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
 
  /* --- Skip Link (Accessibility) --- */
  .skip-link {
@@ -399,14 +419,6 @@ button:active, a.visit-link-btn:active {
          padding-top: 3rem;
          padding-bottom: 3rem;
      }
- }
-
- .section-divider {
-     height: 1px;
-     border: none;
-     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-     max-width: 180px;
-     margin: 0 auto;
  }
 
  /* --- Typography Hierarchy Tuned to Business Readers --- */
@@ -1166,9 +1178,6 @@ button:active, a.visit-link-btn:active {
         max-width: 80%;
     }
 
-     nav {
-         display: none;
-     }
 
      /* Skills, Certs, Blogs, Experience */
      .skills-grid {
@@ -1247,12 +1256,6 @@ button:active, a.visit-link-btn:active {
          padding: 0.45rem 0.85rem 0.45rem 0.55rem;
          border-radius: var(--radius-md);
          margin-top: 1.15rem;
-     }
-
-     .form-link-btn {
-         padding: 0.85rem 1.5rem;
-         font-size: 0.95rem;
-         border-radius: var(--radius-md);
      }
 
      .visit-link-btn {
@@ -1445,36 +1448,6 @@ button:active, a.visit-link-btn:active {
      .dock-item.active .dock-label {
          color: #60a5fa;
          font-weight: 600;
-     }
-
-     /* Contact page */
-     .contact-wrapper {
-         grid-template-columns: 1fr;
-         gap: 1.5rem;
-     }
-
-     .contact-info h3,
-     .contact-form-container h3 {
-         font-size: 1.2rem;
-         margin-bottom: 1rem;
-     }
-
-     .contact-item {
-         gap: 0.75rem;
-         margin-bottom: 1.15rem;
-     }
-
-     .contact-icon {
-         font-size: 1.25rem;
-     }
-
-     .contact-text a {
-         font-size: 0.9rem;
-     }
-
-     .form-subtitle {
-         font-size: 0.88rem;
-         margin-bottom: 1.15rem;
      }
  }
 
@@ -1718,10 +1691,6 @@ button:active, a.visit-link-btn:active {
      font-size: 0.9rem;
  }
 
- .hint-icon {
-     font-size: 1.25rem;
- }
-
  .search-result-item {
      display: flex;
      align-items: flex-start;
@@ -1752,10 +1721,16 @@ button:active, a.visit-link-btn:active {
  }
 
  .result-icon {
-     font-size: 1.5rem;
      flex-shrink: 0;
-     width: 32px;
-     text-align: center;
+     width: 22px;
+     margin-top: 1px;
+     color: #a9c6f5;
+ }
+
+ .result-icon svg {
+     display: block;
+     width: 22px;
+     height: 22px;
  }
 
  .result-info {
@@ -1822,11 +1797,6 @@ button:active, a.visit-link-btn:active {
      flex-direction: column;
      align-items: center;
      gap: 0.5rem;
- }
-
- .empty-icon {
-     font-size: 2rem;
-     opacity: 0.5;
  }
 
  .empty-state p {
@@ -1980,92 +1950,7 @@ button:active, a.visit-link-btn:active {
      height: 14px;
  }
 
- /* --- Contact Page --- */
- .contact-wrapper {
-     display: grid;
-     grid-template-columns: 1fr 1.5fr;
-     gap: 2rem;
-     align-items: start;
- }
-
- .contact-info h3,
- .contact-form-container h3 {
-     font-size: 1.5rem;
-     margin-bottom: 1.5rem;
-     color: var(--text-primary);
- }
-
- .contact-item {
-     display: flex;
-     align-items: flex-start;
-     gap: 1rem;
-     margin-bottom: 1.5rem;
- }
-
- .contact-icon {
-     font-size: 1.5rem;
-     line-height: 1.2;
- }
-
- .contact-text strong {
-     display: block;
-     color: var(--text-primary);
-     margin-bottom: 0.25rem;
- }
-
- .contact-text p,
- .contact-text a {
-     color: var(--text-secondary);
-     text-decoration: none;
-     font-size: 0.95rem;
-     word-break: break-word;
- }
-
- .contact-text a:hover {
-     color: #60a5fa;
-     text-decoration: underline;
- }
-
- .form-subtitle {
-     color: var(--text-secondary);
-     margin-bottom: 1.5rem;
-     font-size: 0.95rem;
- }
-
- .form-link-btn {
-     display: inline-flex;
-     align-items: center;
-     gap: 0.75rem;
-     padding: 1rem 2rem;
-     background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(30, 58, 138, 0.2));
-     border: 1px solid rgba(59, 130, 246, 0.3);
-     border-radius: 12px;
-     color: var(--text-primary);
-     text-decoration: none;
-     font-size: 1.1rem;
-     font-weight: 500;
-     transition: opacity var(--duration-normal) var(--ease-out), visibility var(--duration-normal) var(--ease-out);
-     margin-top: 1rem;
- }
-
- .form-link-btn:hover {
-     background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(30, 58, 138, 0.3));
-     border-color: rgba(59, 130, 246, 0.5);
-     transform: translateY(-3px);
-     box-shadow: 0 10px 25px rgba(59, 130, 246, 0.25);
- }
-
- .form-icon {
-     font-size: 1.5rem;
- }
-
  /* Responsive Contact */
- @media (max-width: 768px) {
-     .contact-wrapper {
-         grid-template-columns: 1fr;
-     }
-
- }
 
  /* --- Mobile Extra Small (<=480px) --- */
  @media (max-width: 480px) {
@@ -2334,20 +2219,6 @@ button:active, a.visit-link-btn:active {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
 }
 
-.contact-item {
-    padding: 0.6rem 0.9rem;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(148, 163, 184, 0.08);
-    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.contact-item:hover {
-    background: rgba(59, 130, 246, 0.06);
-    border-color: rgba(59, 130, 246, 0.28);
-    transform: translateX(4px);
-}
-
 /* --- Motion and Performance Safety Net --- */
  @media (prefers-reduced-motion: reduce) {
      *, *::before, *::after {
@@ -2358,73 +2229,6 @@ button:active, a.visit-link-btn:active {
      }
  }
 
-/* --- 404 Page (Phase 2) --- */
-.notfound {
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-.notfound-code {
-    font-size: clamp(4.5rem, 18vw, 8rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: var(--accent-primary);
-    margin-bottom: 1rem;
-}
-
-.notfound-title {
-    margin-bottom: 1rem;
-}
-
-.notfound-text {
-    max-width: 34rem;
-    color: var(--text-secondary);
-    margin-bottom: 2.5rem;
-}
-
-.notfound-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    width: 100%;
-    max-width: 52rem;
-}
-
-@media (max-width: 640px) {
-    .notfound-links {
-        grid-template-columns: 1fr;
-        gap: 0.875rem;
-    }
-}
-
-.notfound-link {
-    display: block;
-    min-height: 44px;
-    text-decoration: none;
-    transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
-}
-
-.notfound-link:hover,
-.notfound-link:focus-visible {
-    transform: translateY(-3px);
-    border-color: rgba(59, 130, 246, 0.45);
-}
-
-.notfound-link h2 {
-    font-size: 1.1rem;
-    color: var(--text-primary);
-    margin-bottom: 0.35rem;
-}
-
-.notfound-link p {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-}
 
 /* --- Touch targets: 44px minimum on touch screens and narrow viewports --- */
 @media (pointer: coarse), (any-pointer: coarse), (max-width: 768px) {
@@ -2460,43 +2264,64 @@ button:active, a.visit-link-btn:active {
     /* Site chrome and decoration: never printed */
 
     
+
+    
     .skip-link,
+
+    
 
     
     .brand-logo,
 
     
+
+    
     #scroll-progress,
+
+    
 
     
     #bg-canvas,
 
     
+
+    
     .parallax-layer,
+
+    
 
     
     .floating-dock-container,
 
     
+
+    
     .floating-search-btn,
+
+    
 
     
     #search-modal,
 
     
+
+    
     #search-toast,
+
+    
 
     
     .sticky-desktop-cta,
 
     
+
+    
     .video-wrapper,
 
     
-    section:has(.video-wrapper),
 
     
-    .timeline-connector {
+    section:has(.video-wrapper) {
         display: none !important;
     }
 
@@ -2621,5 +2446,30 @@ html {
 @media (max-width: 400px) {
     .floating-dock .dock-item {
         flex: 1 1 auto !important;
+    }
+}
+
+/* --- Page to page: a short cross-fade; the menu and logo hold still.
+   Each page opts in with one inline rule in its head, so it is ready before the first frame --- */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.22s;
+    }
+
+    .floating-dock-container {
+        view-transition-name: dock;
+    }
+
+    .brand-logo {
+        view-transition-name: brand;
     }
 }

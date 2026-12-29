@@ -48,7 +48,6 @@
     if (filters) {
         const items = [...document.querySelectorAll('.pg-cert')];
         const status = document.getElementById('cert-status');
-        items.forEach((item, i) => { item.style.viewTransitionName = `cert-${i}`; });
         filters.hidden = false;
         const apply = (group) => {
             filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.group === group)));
@@ -58,13 +57,32 @@
         filters.addEventListener('click', (e) => {
             const button = e.target.closest('button');
             if (!button || button.getAttribute('aria-pressed') === 'true') return;
-            if (document.startViewTransition && !calm.matches) document.startViewTransition(() => apply(button.dataset.group));
-            else apply(button.dataset.group);
+            if (!document.startViewTransition || calm.matches) { apply(button.dataset.group); return; }
+            // names exist only while filtering, so leaving the page stays one simple fade
+            items.forEach((item, i) => { item.style.viewTransitionName = `cert-${i}`; });
+            document.startViewTransition(() => apply(button.dataset.group)).finished
+                .finally(() => items.forEach((item) => { item.style.viewTransitionName = ''; }));
         });
         // A search result may point at a certificate the current filter hides
         window.addEventListener('hashchange', () => {
             const target = items.find((item) => `#${item.id}` === window.location.hash);
             if (target && target.hidden) { apply('all'); target.scrollIntoView(); }
+        });
+    }
+
+    // Copy the email address
+    const copy = document.querySelector('.pg-copy');
+    if (copy && navigator.clipboard) {
+        const status = document.getElementById('copy-status');
+        let timer = 0;
+        copy.hidden = false;
+        copy.addEventListener('click', () => {
+            navigator.clipboard.writeText(copy.dataset.copy).then(() => {
+                copy.textContent = 'Copied';
+                status.textContent = 'Email address copied';
+            }, () => { status.textContent = `Could not copy. The address is ${copy.dataset.copy}`; });
+            clearTimeout(timer);
+            timer = setTimeout(() => { copy.textContent = 'Copy'; status.textContent = ''; }, 2500);
         });
     }
 

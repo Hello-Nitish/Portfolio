@@ -10,21 +10,22 @@
     <meta name="theme-color" content="#02040a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>@view-transition { navigation: auto; }</style>
     <title>Page Not Found | Nitish Kumar P</title>
     <meta name="description" content="This page could not be found. Go to the portfolio of Nitish Kumar P.">
     <meta name="robots" content="noindex, follow">
     <meta name="author" content="Nitish Kumar P">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Builds the menu before the first frame, so it holds still between pages -->
+    <script src="components.js" defer blocking="render"></script>
 </head>
 
-<body>
-
-    <!-- Interactive Background -->
-    <canvas id="bg-canvas"></canvas>
+<body class="pg">
 
     <!-- Brand Logo -->
     <a href="index.html" class="brand-logo">NK.</a>
@@ -33,33 +34,47 @@
     <div id="navigation-container"></div>
 
     <main id="main">
-        <section class="container notfound reveal">
-            <p class="notfound-code" aria-hidden="true">404</p>
-            <h1 class="section-title notfound-title">Page not found</h1>
-            <p class="notfound-text">The page you are looking for does not exist or has moved. Try one of these
-                instead, or use the search button.</p>
 
-            <nav class="notfound-links" aria-label="Suggested pages">
-                <a href="index.html" class="glass-card notfound-link">
-                    <h2>Executive Summary</h2>
-                    <p>Profile, core skills and projects</p>
-                </a>
-                <a href="experience.html" class="glass-card notfound-link">
-                    <h2>Experience</h2>
-                    <p>Roles and internships</p>
-                </a>
-                <a href="lets_connect.html" class="glass-card notfound-link">
-                    <h2>Contact</h2>
-                    <p>Email, LinkedIn and resume</p>
-                </a>
-            </nav>
-        </section>
+    <div class="pg-sky" aria-hidden="true"></div>
+
+    <header class="pg-wrap pg-head">
+        <div class="pg-object" data-object="ship" aria-hidden="true">
+            <img src="assets/page/ship.webp" alt="" width="560" height="560" fetchpriority="high" decoding="async">
+        </div>
+        <p class="pg-code" aria-hidden="true">404</p>
+        <h1>Page not found</h1>
+        <p class="pg-intro">The page you are looking for does not exist or has moved. Try one of these instead, or use the search button.</p>
+    </header>
+
+    <nav class="pg-wrap" aria-label="Suggested pages">
+        <ul class="pg-posts">
+            <li class="pg-card pg-post">
+                <div class="pg-post-text">
+                    <h2 class="pg-title"><a href="index.html">Executive Summary</a></h2>
+                    <p class="pg-place">Profile, core skills and projects</p>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-text">
+                    <h2 class="pg-title"><a href="experience.html">Experience</a></h2>
+                    <p class="pg-place">Roles and internships</p>
+                </div>
+            </li>
+            <li class="pg-card pg-post">
+                <div class="pg-post-text">
+                    <h2 class="pg-title"><a href="lets_connect.html">Contact</a></h2>
+                    <p class="pg-place">Email, LinkedIn and resume</p>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
     </main>
 
-    <script src="components.js" defer></script>
-    <script src="particles.js" defer></script>
     <script src="utils.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="pages.js" defer></script>
+    <script src="page_object.js" defer></script>
 </body>
 
 </html>

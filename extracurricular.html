@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#02040a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>@view-transition { navigation: auto; }</style>
     <title>Extra-Curricular | Nitish Kumar P</title>
     <meta name="description" content="Extra-curricular activities and leadership roles of Nitish Kumar P.">
     <meta property="og:title" content="Extra-Curricular | Nitish Kumar P">
@@ -34,6 +35,8 @@
     <meta property="twitter:description" content="Extra-curricular activities and leadership roles of Nitish Kumar P.">
     <meta property="twitter:image" content="https://nitishkumar.online/assets/nitish_pic.webp">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Builds the menu before the first frame, so it holds still between pages -->
+    <script src="components.js" defer blocking="render"></script>
 </head>
 
 <body>
@@ -107,7 +110,6 @@
 
     </main>
 
-    <script src="components.js" defer></script>
     <script src="particles.js" defer></script>
     <script src="utils.js" defer></script>
     <script src="script.js" defer></script>

@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#02040a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>@view-transition { navigation: auto; }</style>
     <title>Experience | Nitish Kumar P</title>
     <meta name="description" content="Professional experience of Nitish Kumar P in Data Science and Business Strategy.">
     <meta property="og:title" content="Experience | Nitish Kumar P">
@@ -38,6 +39,8 @@
         content="Professional experience of Nitish Kumar P in Data Science and Business Strategy.">
     <meta property="twitter:image" content="https://nitishkumar.online/assets/nitish_pic.webp">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <!-- Builds the menu before the first frame, so it holds still between pages -->
+    <script src="components.js" defer blocking="render"></script>
 </head>
 
 <body class="pg">
@@ -195,7 +198,6 @@
     </main>
 
     <script src="utils.js" defer></script>
-    <script src="components.js" defer></script>
     <script src="script.js" defer></script>
     <script src="pages.js" defer></script>
     <script src="page_object.js" defer></script>

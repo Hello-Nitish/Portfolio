@@ -6,7 +6,7 @@
  */
 (() => {
     const holder = document.querySelector('.pg-object');
-    const TYPES = { briefcase: 0, trophy: 1, cap: 2, people: 3, book: 4, plane: 5 };
+    const TYPES = { briefcase: 0, trophy: 1, cap: 2, people: 3, book: 4, plane: 5, ship: 6 };
     const type = holder && TYPES[holder.dataset.object];
     if (type === undefined || type === null) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,7 +20,7 @@
     const VS = `#version 300 es
 void main(){vec2 p=vec2(gl_VertexID%2*4-1,gl_VertexID/2*4-1);gl_Position=vec4(p,0,1);}`;
     // camera yaw, pitch and zoom that suit each model
-    const VIEW = [[-0.5, 0.2, 0.84], [-0.4, 0.16, 0.98], [-0.28, 0.38, 0.84], [-0.3, 0.2, 0.9], [-0.42, 0.74, 0.82], [-2.5, 0.55, 0.86]][type];
+    const VIEW = [[-0.5, 0.2, 0.84], [-0.4, 0.16, 0.98], [-0.28, 0.38, 0.84], [-0.3, 0.2, 0.9], [-0.42, 0.74, 0.82], [-2.5, 0.55, 0.86], [-0.72, 0.34, 0.8]][type];
     const FS = `#version 300 es
 precision highp float;out vec4 o;uniform vec2 R;uniform float uTurn;
 #define T ${type}
@@ -62,6 +62,13 @@ vec2 map(vec3 p){vec2 d=vec2(9.,0.);
  float pg=max(max(abs(p.y-cu*.55)-(.075+cu*.42),abs(p.z)-.72),max(x-1.02,.012-x))*.6;pg+=.002*sin(p.y*90.)*step(.7,abs(p.z)+step(1.,x));d=vec2(pg-.008,0.);
  d=U(d,vec2(bx(vec3(x-.55,p.y+.09,p.z),vec3(.55,.026,.79),.02),1.));
  d=U(d,vec2(bx(p-vec3(.46,.0,.74),vec3(.055,.012,.24),.008),1.));
+#elif T==6
+ float a=atan(p.y,p.x)+uTurn,k=floor(a/.5236+.5),b=a-k*.5236,r=length(p.xy);vec3 q=vec3(r*cos(b)-.95,r*sin(b),p.z);
+ float big=step(abs(mod(k,3.)),.5);d=vec2(bx(q,vec3(.12,.19,.17+.06*big),.03)*.85,0.);
+ d=U(d,vec2(length(vec2(r-.95,p.z))-.075,1.));
+ float s=mod(a+.7854,1.5708)-.7854;vec3 w=vec3(r*cos(s),r*sin(s),p.z);d=U(d,vec2(bx(w-vec3(.5,0,0),vec3(.4,.035,.035),.01)*.9,0.));
+ vec3 c=p.xzy;d=U(d,vec2(cy(c,.2,.34,.03),0.));d=U(d,vec2(cy(c-vec3(0,.36,0),.14,.12,.02),1.));
+ d=U(d,vec2(cap(p,vec3(0,0,.45),vec3(0,0,.86),.09),0.));d=U(d,vec2(cy(c+vec3(0,.4,0),.13,.1,.02),1.));
 #else
  vec3 n=vec3(0,.02,1.25),l=vec3(-.92,.2,-.85),r=vec3(.92,.2,-.85),m=vec3(0,.02,-.62),k=vec3(0,-.46,-.72),a=vec3(-.13,.12,-.78),b=vec3(.13,.12,-.78);
  d=vec2(min(tri(p,n,l,a),tri(p,n,r,b))-.012,0.);d=U(d,vec2(min(tri(p,n,a,k),tri(p,n,b,k))-.012,1.));
@@ -74,7 +81,7 @@ vec3 env(vec3 d){vec3 c=mix(vec3(.03,.036,.055),vec3(.16,.19,.26),smoothstep(-.4
  c+=vec3(.42,.6,1.)*1.3*sb(d,normalize(vec3(.95,.15,-.1)),vec3(0,1,0),vec2(.22,.95),.16);
  c+=vec3(.8,.88,1.)*.5*sb(d,normalize(vec3(.1,1.,-.2)),vec3(1,0,0),vec2(.9,.3),.3);return c;}
 void main(){vec3 sum=vec3(0);float al=0.;
- float yw=float(${VIEW[0]})+uTurn,pt=float(${VIEW[1]}),z=float(${VIEW[2]});
+ float yw=float(${VIEW[0]})${type === 6 ? '' : '+uTurn'},pt=float(${VIEW[1]}),z=float(${VIEW[2]});
  for(int s=0;s<2;s++){vec2 u=(gl_FragCoord.xy+vec2(s,s)*.5-R*.5)/R.y*2.;
  vec3 ro=vec3(0,0,5.6),rd=normalize(vec3(u*.255/z,-1.));ro.yz=r2(pt)*ro.yz;rd.yz=r2(pt)*rd.yz;ro.xz=r2(yw)*ro.xz;rd.xz=r2(yw)*rd.xz;
  float t=3.6;vec2 h;bool hit=false;for(int i=0;i<90;i++){h=map(ro+rd*t);if(h.x<.0012){hit=true;break;}t+=h.x*.88;if(t>7.8)break;}
@@ -117,8 +124,8 @@ void main(){vec3 sum=vec3(0);float al=0.;
         document.addEventListener('visibilitychange', wake);
         reduced.addEventListener('change', wake);
     }
-    function draw(time) {
-        gl.uniform1f(turn, Math.sin(time * 0.4) * 0.2);
+    function draw(time) { // the ship's ring keeps turning; the other models sway
+        gl.uniform1f(turn, type === 6 ? time * 0.12 : Math.sin(time * 0.4) * 0.2);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function wake() {
