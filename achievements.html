@@ -15,6 +15,7 @@
         content="Awards, certifications, and achievements of Nitish Kumar P in Business, AI, and Data Science.">
     <meta property="og:image" content="https://nitishkumar.online/assets/nitish_pic.webp">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,14 +40,11 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 
-<body>
+<body class="pg">
     <a href="#main" class="skip-link">Skip to main content</a>
 
     <!-- Scroll Progress Bar -->
     <div id="scroll-progress"></div>
-
-    <!-- Interactive Background -->
-    <canvas id="bg-canvas"></canvas>
 
     <!-- Brand Logo -->
     <a href="index.html" class="brand-logo">NK.</a>
@@ -56,282 +54,283 @@
 
     <main id="main">
 
-    <!-- 1. Recognition & Awards -->
-    <section class="container achievements-section reveal">
-        <h1 class="section-title typewriter">Recognition & Awards</h1>
-        <div class="cert-grid stagger-animate">
-            <div class="glass-card" id="award-naan-mudhalvan">
-                <img src="assets/naan_mudhalvan.webp" alt="Naan Mudhalvan Team" class="card-img" width="300"
-                    height="200" loading="lazy" decoding="async">
-                <h3 class="typewriter">Naan Mudhalvan 2024</h3>
-                <p class="company-name">Govt Of Tamil Nadu</p>
-                <p class="bio">Selected among the top 100 teams in Tamil Nadu for the second round of Naan Mudhalvan
-                    competition.</p>
-            </div>
-            <div class="glass-card" id="award-ic-acm">
-                <img src="assets/ic_acm.webp" alt="IC ACM Presentation" class="card-img" width="300" height="200"
-                    loading="lazy" decoding="async">
-                <h3 class="typewriter">International Conference (IC ACM-23)</h3>
-                <p class="company-name">DST-SERB & Easwari Engineering College</p>
-                <p class="bio">Successfully presented a paper on "Intelligent Computing, Advanced Communication and
-                    Materials".</p>
-            </div>
-            <div class="glass-card" id="award-paper-presentation">
-                <img src="assets/resurgam.webp" alt="Paper Presentation Winner" class="card-img" width="300"
-                    height="200" loading="lazy" decoding="async">
-                <h3 class="typewriter">Paper Presentation Winner</h3>
-                <p class="company-name">Symposium Resurgam 2023</p>
-                <p class="bio">Winner of the Paper Presentation event demonstrating technical expertise.</p>
-            </div>
-            <!-- New Award -->
-            <div class="glass-card" id="award-ideathon">
-                <img src="assets/resurgam.webp" alt="Ideathon Winner" class="card-img" width="300" height="200"
-                    loading="lazy" decoding="async">
-                <h3 class="typewriter">Ideathon Winner</h3>
-                <p class="company-name">Symposium Resurgam 2023</p>
-                <p class="bio">Winner of the Ideathon event demonstrating technical expertise.</p>
-            </div>
+    <div class="pg-sky" aria-hidden="true"></div>
+
+    <header class="pg-wrap pg-head">
+        <div class="pg-object" data-object="trophy" aria-hidden="true">
+            <img src="assets/page/trophy.webp" alt="" width="560" height="560" fetchpriority="high" decoding="async">
+        </div>
+        <h1>Recognition &amp; Awards</h1>
+        <p class="pg-intro">4 awards and 24 certifications and challenges.</p>
+    </header>
+
+    <section class="pg-wrap" aria-label="Awards">
+        <div class="pg-photos">
+            <article class="pg-card pg-photo" id="award-naan-mudhalvan">
+                <button type="button" data-caption="Naan Mudhalvan 2024, Govt Of Tamil Nadu" aria-label="Open photo: Naan Mudhalvan 2024">
+                    <img src="assets/naan_mudhalvan.webp" alt="Naan Mudhalvan Team" style="--focus: 6%" width="300" height="200" decoding="async">
+                </button>
+                <div class="pg-photo-text">
+                    <h2 class="pg-title">Naan Mudhalvan 2024</h2>
+                    <p class="pg-org">Govt Of Tamil Nadu</p>
+                    <p class="pg-note">Selected among the top 100 teams in Tamil Nadu for the second round of Naan Mudhalvan competition.</p>
+                </div>
+            </article>
+            <article class="pg-card pg-photo" id="award-ic-acm">
+                <button type="button" data-caption="International Conference (IC ACM-23), DST-SERB &amp; Easwari Engineering College" aria-label="Open photo: International Conference (IC ACM-23)">
+                    <img src="assets/ic_acm.webp" alt="IC ACM Presentation" width="300" height="200" decoding="async">
+                </button>
+                <div class="pg-photo-text">
+                    <h2 class="pg-title">International Conference <span style="white-space: nowrap">(IC ACM-23)</span></h2>
+                    <p class="pg-org">DST-SERB &amp; Easwari Engineering College</p>
+                    <p class="pg-note">Successfully presented a paper on "Intelligent Computing, Advanced Communication and Materials".</p>
+                </div>
+            </article>
+            <article class="pg-card pg-photo" id="award-paper-presentation">
+                <button type="button" data-caption="Paper Presentation Winner, Symposium Resurgam 2023" aria-label="Open photo: Paper Presentation Winner">
+                    <img src="assets/resurgam.webp" alt="Paper Presentation Winner" width="300" height="200" loading="lazy" decoding="async">
+                </button>
+                <div class="pg-photo-text">
+                    <h2 class="pg-title">Paper Presentation Winner</h2>
+                    <p class="pg-org">Symposium Resurgam 2023</p>
+                    <p class="pg-note">Winner of the Paper Presentation event demonstrating technical expertise.</p>
+                </div>
+            </article>
+            <article class="pg-card pg-photo" id="award-ideathon">
+                <button type="button" data-caption="Ideathon Winner, Symposium Resurgam 2023" aria-label="Open photo: Ideathon Winner">
+                    <img src="assets/resurgam.webp" alt="Ideathon Winner" width="300" height="200" loading="lazy" decoding="async">
+                </button>
+                <div class="pg-photo-text">
+                    <h2 class="pg-title">Ideathon Winner</h2>
+                    <p class="pg-org">Symposium Resurgam 2023</p>
+                    <p class="pg-note">Winner of the Ideathon event demonstrating technical expertise.</p>
+                </div>
+            </article>
         </div>
     </section>
 
-    <!-- 2. Certifications & Credentials -->
-    <section class="container achievements-section">
-        <h2 class="section-title typewriter">Licenses & Certifications</h2>
-
-        <!-- Management & Business -->
-        <h3 class="cert-group-title">Management & Business Strategy</h3>
-        <div class="cert-grid stagger-animate">
-            <div class="glass-card cert-card-layout" id="cert-produscope-2025">
-                <img src="assets/iit_guwahati_produscope.webp" width="300" height="300" alt="IIT Guwahati Produscope" class="cert-logo"
-                    loading="lazy" onerror="this.onerror=null; this.style.display='none';" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Produscope 2025</h3>
-                    <p class="company-name">Indian Institute of Technology (IIT), Guwahati</p>
-                    <span class="cert-date">Issued Jul 2025</span>
-                </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-management-consulting">
-                <img src="assets/emory_logo.webp" width="670" height="670" alt="Emory University" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Introduction to Management Consulting</h3>
-                    <p class="company-name">Emory University (Coursera)</p>
-                    <span class="cert-date">Issued Oct 2025</span>
-                </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-lean-six-sigma">
-                <img src="assets/udemy_logo.webp" width="670" height="670" alt="Udemy" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Lean Six Sigma White Belt</h3>
-                    <p class="company-name">Udemy</p>
-                    <span class="cert-date">Issued Oct 2025</span>
-                </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-influencer-marketing">
-                <img src="assets/udemy_logo.webp" width="670" height="670" alt="Udemy" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Influencer Content Marketing</h3>
-                    <p class="company-name">Udemy</p>
-                    <span class="cert-date">Issued Sep 2025</span>
-                </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-business-analysis">
-                <img src="assets/percipio_logo.webp" width="670" height="670" alt="Percipio" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Business Analysis Overview</h3>
-                    <p class="company-name">Percipio Partnership Ltd</p>
-                    <span class="cert-date">Issued Jan 2025</span>
-                </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-mis-nptel">
-                <img src="assets/nptel_logo.webp" width="670" height="670" alt="NPTEL" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Management Information System</h3>
-                    <p class="company-name">NPTEL</p>
-                    <span class="cert-date">Issued Jul 2022</span>
-                </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-influencer-upgrad">
-                <img src="assets/upgrad_logo.webp" width="1280" height="1280" alt="upGrad" class="cert-logo logo-standard" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Getting Influencer Marketing Right</h3>
-                    <p class="company-name">upGrad</p>
-                    <span class="cert-date">Issued Mar 2022</span>
-                </div>
-            </div>
+    <section class="pg-wrap" aria-labelledby="certs-title">
+        <h2 class="pg-h2" id="certs-title">Licenses &amp; Certifications</h2>
+        <div class="pg-filters" role="group" aria-label="Filter certifications" hidden>
+            <button type="button" data-group="all" aria-pressed="true">All <span>24</span></button>
+            <button type="button" data-group="management" aria-pressed="false">Management <span>7</span></button>
+            <button type="button" data-group="ai" aria-pressed="false">AI &amp; Data <span>6</span></button>
+            <button type="button" data-group="cloud" aria-pressed="false">Cloud <span>2</span></button>
+            <button type="button" data-group="professional" aria-pressed="false">Professional <span>5</span></button>
+            <button type="button" data-group="language" aria-pressed="false">Language <span>1</span></button>
+            <button type="button" data-group="challenges" aria-pressed="false">Challenges <span>3</span></button>
         </div>
-
-        <!-- AI & Data Science -->
-        <h3 class="cert-group-title">AI & Data Science</h3>
-        <div class="cert-grid stagger-animate">
-            <div class="glass-card cert-card-layout" id="cert-data-science-ibm">
-                <img src="assets/ibm_logo.webp" width="670" height="670" alt="IBM" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Data Science Foundations</h3>
-                    <p class="company-name">IBM</p>
-                    <span class="cert-date">Issued</span>
+        <p class="pg-status" id="cert-status" role="status"></p>
+        <ul class="pg-certs">
+            <li class="pg-card pg-cert" id="cert-produscope-2025" data-group="management">
+                <img src="assets/iit_guwahati_produscope.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Produscope 2025</h3>
+                    <p class="pg-org">Indian Institute of Technology (IIT), Guwahati</p>
+                    <p class="pg-place">Issued Jul 2025</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-kpmg-analytics">
-                <img src="assets/forage_logo.webp" width="670" height="670" alt="Forage" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">KPMG AU Data Analytics</h3>
-                    <p class="company-name">Forage</p>
-                    <span class="cert-date">Issued Sep 2022</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-management-consulting" data-group="management">
+                <img src="assets/emory_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Introduction to Management Consulting</h3>
+                    <p class="pg-org">Emory University (Coursera)</p>
+                    <p class="pg-place">Issued Oct 2025</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-ai-hallucinations">
-                <img src="assets/percipio_logo.webp" width="670" height="670" alt="Percipio" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Recognizing Hallucinations/Bias in AI</h3>
-                    <p class="company-name">Percipio Partnership Ltd</p>
-                    <span class="cert-date">Issued Jan 2025</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-lean-six-sigma" data-group="management">
+                <img src="assets/udemy_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Lean Six Sigma White Belt</h3>
+                    <p class="pg-org">Udemy</p>
+                    <p class="pg-place">Issued Oct 2025</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-ml-foundations">
-                <img src="assets/uw_logo.webp" width="670" height="670" alt="University of Washington" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Machine Learning Foundations</h3>
-                    <p class="company-name">University of Washington</p>
-                    <span class="cert-date">Issued May 2022</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-influencer-marketing" data-group="management">
+                <img src="assets/udemy_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Influencer Content Marketing</h3>
+                    <p class="pg-org">Udemy</p>
+                    <p class="pg-place">Issued Sep 2025</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-data-science-exposys">
-                <img src="assets/exposys_logo.webp" width="200" height="200" alt="Exposys Data Labs" class="cert-logo logo-standard"
-                    loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Data Science</h3>
-                    <p class="company-name">Exposys Data Labs</p>
-                    <span class="cert-date">Issued Nov 2021</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-business-analysis" data-group="management">
+                <img src="assets/percipio_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Business Analysis Overview</h3>
+                    <p class="pg-org">Percipio Partnership Ltd</p>
+                    <p class="pg-place">Issued Jan 2025</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-intro-data-science">
-                <img src="assets/cognitive_class_logo.webp" width="200" height="200" alt="Cognitive Class" class="cert-logo logo-standard"
-                    loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Introduction to Data Science</h3>
-                    <p class="company-name">Cognitive Class</p>
-                    <span class="cert-date">Issued Sep 2021</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-mis-nptel" data-group="management">
+                <img src="assets/nptel_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Management Information System</h3>
+                    <p class="pg-org">NPTEL</p>
+                    <p class="pg-place">Issued Jul 2022</p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Cloud & Cybersecurity -->
-        <h3 class="cert-group-title">Cloud & Cybersecurity</h3>
-        <div class="cert-grid stagger-animate">
-            <div class="glass-card cert-card-layout" id="cert-cloud-computing">
-                <img src="assets/percipio_logo.webp" width="670" height="670" alt="Percipio" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">CCSP 2022: Cloud Computing Concepts</h3>
-                    <p class="company-name">Percipio Partnership Ltd</p>
-                    <span class="cert-date">Issued Dec 2024</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-influencer-upgrad" data-group="management">
+                <img src="assets/upgrad_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Getting Influencer Marketing Right</h3>
+                    <p class="pg-org">upGrad</p>
+                    <p class="pg-place">Issued Mar 2022</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-blockchain-nptel">
-                <img src="assets/nptel_logo.webp" width="670" height="670" alt="NPTEL" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Blockchain and its Applications</h3>
-                    <p class="company-name">NPTEL</p>
-                    <span class="cert-date">Issued Jan 2022</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-data-science-ibm" data-group="ai">
+                <img src="assets/ibm_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Data Science Foundations</h3>
+                    <p class="pg-org">IBM</p>
+                    <p class="pg-place">Issued</p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Enterprise & Professional Skills -->
-        <h3 class="cert-group-title">Enterprise & Professional Skills</h3>
-        <div class="cert-grid stagger-animate">
-            <div class="glass-card cert-card-layout" id="cert-kpmg-simulation">
-                <img src="assets/kpmg_logo.webp" width="670" height="670" alt="KPMG" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Data Analytics Job Simulation</h3>
-                    <p class="company-name">KPMG AU (Forage)</p>
-                    <span class="cert-date">Issued Sep 2022</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-kpmg-analytics" data-group="ai">
+                <img src="assets/forage_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">KPMG AU Data Analytics</h3>
+                    <p class="pg-org">Forage</p>
+                    <p class="pg-place">Issued Sep 2022</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-accenture-analytics">
-                <img src="assets/accenture_logo.webp" width="670" height="670" alt="Accenture" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Data Analytics and Visualization</h3>
-                    <p class="company-name">Accenture North America (Forage)</p>
-                    <span class="cert-date">Issued Sep 2022</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-ai-hallucinations" data-group="ai">
+                <img src="assets/percipio_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Recognizing Hallucinations/Bias in AI</h3>
+                    <p class="pg-org">Percipio Partnership Ltd</p>
+                    <p class="pg-place">Issued Jan 2025</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-creativity-ict">
-                <img src="assets/ict_academy_logo.webp" width="670" height="670" alt="ICT Academy" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Creativity & Problem Solving</h3>
-                    <p class="company-name">ICT Academy</p>
-                    <span class="cert-date">Issued Sep 2022</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-ml-foundations" data-group="ai">
+                <img src="assets/uw_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Machine Learning Foundations</h3>
+                    <p class="pg-org">University of Washington</p>
+                    <p class="pg-place">Issued May 2022</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-rpa-uipath">
-                <img src="assets/uipath_logo.webp" width="670" height="670" alt="UiPath" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Step into RPA (Robotic Process Automation)</h3>
-                    <p class="company-name">UiPath</p>
-                    <span class="cert-date">Issued Dec 2021</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-data-science-exposys" data-group="ai">
+                <img src="assets/exposys_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Data Science</h3>
+                    <p class="pg-org">Exposys Data Labs</p>
+                    <p class="pg-place">Issued Nov 2021</p>
                 </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="cert-rakshin-nss">
-                <img src="assets/nss_logo.webp" width="500" height="500" alt="NSS" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">RAKSHIN</h3>
-                    <p class="company-name">National Service Scheme</p>
-                    <span class="cert-date">Issued May 2021</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-intro-data-science" data-group="ai">
+                <img src="assets/cognitive_class_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Introduction to Data Science</h3>
+                    <p class="pg-org">Cognitive Class</p>
+                    <p class="pg-place">Issued Sep 2021</p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Language & Healthcare -->
-        <h3 class="cert-group-title">Language & Healthcare</h3>
-        <div class="cert-grid stagger-animate">
-            <div class="glass-card cert-card-layout" id="cert-german-language">
-                <img src="assets/inlingua_logo.webp" width="670" height="670" alt="inlingua" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">German Language Exam</h3>
-                    <p class="company-name">inlingua International Ltd.</p>
-                    <span class="cert-date">Issued Jul 2021</span>
+            </li>
+            <li class="pg-card pg-cert" id="cert-cloud-computing" data-group="cloud">
+                <img src="assets/percipio_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">CCSP 2022: Cloud Computing Concepts</h3>
+                    <p class="pg-org">Percipio Partnership Ltd</p>
+                    <p class="pg-place">Issued Dec 2024</p>
                 </div>
-            </div>
-        </div>
+            </li>
+            <li class="pg-card pg-cert" id="cert-blockchain-nptel" data-group="cloud">
+                <img src="assets/nptel_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Blockchain and its Applications</h3>
+                    <p class="pg-org">NPTEL</p>
+                    <p class="pg-place">Issued Jan 2022</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="cert-kpmg-simulation" data-group="professional">
+                <img src="assets/kpmg_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Data Analytics Job Simulation</h3>
+                    <p class="pg-org">KPMG AU (Forage)</p>
+                    <p class="pg-place">Issued Sep 2022</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="cert-accenture-analytics" data-group="professional">
+                <img src="assets/accenture_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Data Analytics and Visualization</h3>
+                    <p class="pg-org">Accenture North America (Forage)</p>
+                    <p class="pg-place">Issued Sep 2022</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="cert-creativity-ict" data-group="professional">
+                <img src="assets/ict_academy_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Creativity &amp; Problem Solving</h3>
+                    <p class="pg-org">ICT Academy</p>
+                    <p class="pg-place">Issued Sep 2022</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="cert-rpa-uipath" data-group="professional">
+                <img src="assets/uipath_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Step into RPA (Robotic Process Automation)</h3>
+                    <p class="pg-org">UiPath</p>
+                    <p class="pg-place">Issued Dec 2021</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="cert-rakshin-nss" data-group="professional">
+                <img src="assets/nss_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">RAKSHIN</h3>
+                    <p class="pg-org">National Service Scheme</p>
+                    <p class="pg-place">Issued May 2021</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="cert-german-language" data-group="language">
+                <img src="assets/inlingua_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">German Language Exam</h3>
+                    <p class="pg-org">inlingua International Ltd.</p>
+                    <p class="pg-place">Issued Jul 2021</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="comp-accenture-2023" data-group="challenges">
+                <img src="assets/accenture_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Accenture Innovation Challenge 2023</h3>
+                    <p class="pg-org">Unstop</p>
+                    <p class="pg-place">Certificate of Participation in a major national innovation challenge.</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="comp-tata-2023" data-group="challenges">
+                <img src="assets/tata_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">Tata Imagination Challenge 2023</h3>
+                    <p class="pg-org">Unstop</p>
+                    <p class="pg-place">Participated in Round 1 of the Tata Group's prestigious competition.</p>
+                </div>
+            </li>
+            <li class="pg-card pg-cert" id="comp-ey-techathon" data-group="challenges">
+                <img src="assets/ey_logo.webp" alt="" class="pg-logo" width="46" height="46" loading="lazy" decoding="async">
+                <div>
+                    <h3 class="pg-title">EY Techathon 4.0</h3>
+                    <p class="pg-org">Unstop</p>
+                    <p class="pg-place">Certificate of Participation in EY's technology hackathon.</p>
+                </div>
+            </li>
+        </ul>
     </section>
 
-    <!-- Competitions -->
-    <section class="container achievements-section">
-        <h2 class="section-title typewriter">Competitions & Challenges</h2>
-        <div class="cert-grid stagger-animate">
-            <div class="glass-card cert-card-layout" id="comp-accenture-2023">
-                <img src="assets/accenture_logo.webp" width="670" height="670" alt="Accenture" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Accenture Innovation Challenge 2023</h3>
-                    <p class="company-name">Unstop</p>
-                    <p class="bio">Certificate of Participation in a major national innovation challenge.</p>
-                </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="comp-tata-2023">
-                <img src="assets/tata_logo.webp" width="670" height="670" alt="Tata Group" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">Tata Imagination Challenge 2023</h3>
-                    <p class="company-name">Unstop</p>
-                    <p class="bio">Participated in Round 1 of the Tata Group's prestigious competition.</p>
-                </div>
-            </div>
-            <div class="glass-card cert-card-layout" id="comp-ey-techathon">
-                <img src="assets/ey_logo.webp" width="670" height="670" alt="EY" class="cert-logo" loading="lazy" decoding="async">
-                <div class="cert-info">
-                    <h3 class="typewriter">EY Techathon 4.0</h3>
-                    <p class="company-name">Unstop</p>
-                    <p class="bio">Certificate of Participation in EY's technology hackathon.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <dialog class="pg-viewer" aria-label="Photo">
+        <form method="dialog"><button aria-label="Close photo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+        <figure>
+            <figcaption></figcaption>
+        </figure>
+    </dialog>
 
     </main>
 
     <script src="utils.js" defer></script>
     <script src="components.js" defer></script>
-    <script src="particles.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="pages.js" defer></script>
+    <script src="page_object.js" defer></script>
 </body>
 
 </html>

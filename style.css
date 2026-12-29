@@ -898,49 +898,15 @@ button:active, a.visit-link-btn:active {
      gap: 1.5rem;
  }
 
- /* Recognition & Awards - Text formatting for glass cards */
- .achievements-section .glass-card {
-     text-align: center;
- }
-
     .glass-card .bio {
         text-align: left;
         padding: 0;
     }
 
- .achievements-section .glass-card h3 {
-     text-align: center;
-     margin-bottom: 0.5rem;
- }
-
- .achievements-section .glass-card .company-name {
-     text-align: center;
-     margin-bottom: 0.75rem;
- }
-
- .achievements-section .glass-card .bio {
-     text-align: center;
-     line-height: 1.6;
- }
-
     .glass-card .bio {
         text-align: left;
         padding: 0;
     }
-
- .achievements-section .glass-card .cert-date {
-     display: block;
-     text-align: center;
-     margin-top: 0.5rem;
- }
-
- .cert-group-title {
-     font-size: 1.25rem;
-     margin: 3rem 0 1.5rem;
-     color: var(--text-primary);
-     border-left: 3px solid #fff;
-     padding-left: 1rem;
- }
 
  /* Floating Search Button - Desktop: bottom-left, parallel to nav bar */
  .floating-search-btn {
@@ -1570,14 +1536,6 @@ button:active, a.visit-link-btn:active {
      /* Fallback background while loading */
  }
 
- /* Override for Recognition & Awards Images - Prevent Cropping */
- .achievements-section .card-img {
-     object-fit: contain !important;
-     object-position: center;
-     background-color: rgba(255, 255, 255, 0.03);
-     /* Neutral subtle background */
- }
-
  /* --- Featured Projects Layout ---     /* --- Featured Projects Layout --- */
  .project-card {
      display: flex;
@@ -2135,85 +2093,7 @@ button:active, a.visit-link-btn:active {
 
  }
 
- /* --- Certification Card Layout (Added via Batch Update) --- */
- .achievements-section .glass-card.cert-card-layout {
-     display: flex;
-     align-items: center;
-     text-align: left;
-     padding: 1.5rem;
-     justify-content: flex-start;
- }
-
- .cert-logo {
-     width: 75px;
-     height: 75px;
-     min-width: 75px;
-     min-height: 75px;
-     aspect-ratio: 1 / 1;
-     object-fit: contain;
-     margin-right: 15px;
-     flex-shrink: 0;
-     border-radius: 4px;
-     background: transparent;
- }
-
- /* Standard size for exceptions */
- .cert-logo.logo-standard {
-     width: 50px;
-     height: 50px;
-     min-width: 50px;
-     min-height: 50px;
- }
-
- .cert-info {
-     display: flex;
-     flex-direction: column;
-     align-items: flex-start;
-     width: 100%;
- }
-
- /* Override standard center alignment for these cards */
- .achievements-section .glass-card.cert-card-layout h3,
- .achievements-section .glass-card.cert-card-layout p,
- .achievements-section .glass-card.cert-card-layout .bio {
-     text-align: left;
-     margin-bottom: 0.25rem;
-     width: 100%;
- }
-
- .achievements-section .glass-card.cert-card-layout .cert-date {
-     display: block;
-     margin-top: 0.25rem;
-     font-size: 0.85rem;
-     color: var(--text-secondary);
-     opacity: 0.8;
-     text-align: left;
- }
-
  /* Mobile Responsiveness */
- @media (max-width: 768px) {
-     .achievements-section .glass-card.cert-card-layout {
-         padding: 1rem;
-         flex-direction: row !important;
-         flex-wrap: nowrap !important;
-     }
-
-     .cert-logo {
-         width: 55px !important;
-         height: 55px !important;
-         min-width: 55px !important;
-         min-height: 55px !important;
-         aspect-ratio: 1 / 1;
-         margin-right: 12px;
-     }
-
-     .cert-logo.logo-standard {
-         width: 45px !important;
-         height: 45px !important;
-         min-width: 45px !important;
-         min-height: 45px !important;
-     }
- }
 
  /* --- Timeline Refinements (Scroll Progress Timelines) --- */
 
@@ -2538,17 +2418,6 @@ button:active, a.visit-link-btn:active {
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
 }
 
-/* --- Subpage Card Polish (Achievements & Connect) --- */
-.achievements-section .glass-card.cert-card-layout {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.achievements-section .glass-card.cert-card-layout:hover {
-    transform: translateY(-4px);
-    border-color: rgba(59, 130, 246, 0.35);
-    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 0 16px rgba(59, 130, 246, 0.15);
-}
-
 .contact-item {
     padding: 0.6rem 0.9rem;
     border-radius: 12px;
@@ -2780,10 +2649,6 @@ button:active, a.visit-link-btn:active {
     h2.typewriter,
     h3.typewriter {
         display: block !important;
-    }
-
-    .cert-group-title {
-        border-left-color: #94a3b8 !important;
     }
 
     .skill-pill,
